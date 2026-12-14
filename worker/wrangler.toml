@@ -1,0 +1,26 @@
+# Cloudflare Worker for api.theartiosstays.com (forms + villa assistant).
+# Nothing here is deployed automatically. See worker/README.md before running `wrangler deploy`.
+name = "artios-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Uncomment at cutover, after DNS approval:
+# routes = [{ pattern = "api.theartiosstays.com", custom_domain = true }]
+
+[vars]
+ALLOWED_ORIGINS = "https://www.theartiosstays.com,https://theartiosstays.com,http://localhost:8080"
+ANTHROPIC_MODEL = "claude-opus-5-5"
+NOTIFY_TO = "stayartios@gmail.com"
+
+# Rate limiting store. Create with: npx wrangler kv namespace create RATE
+# [[kv_namespaces]]
+# binding = "RATE"
+# id = "<paste id here>"
+
+# Secrets (never commit): set with `npx wrangler secret put NAME`
+#   TURNSTILE_SECRET      Cloudflare Turnstile secret key
+#   SHEET_WEBHOOK_URL     Google Apps Script web-app URL that appends a row to the leads sheet
+#   SHEET_WEBHOOK_TOKEN   shared token the Apps Script checks
+#   RESEND_API_KEY        optional, for email notifications via Resend
+#   ANTHROPIC_API_KEY     for the villa assistant (/chat)

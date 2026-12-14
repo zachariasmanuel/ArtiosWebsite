@@ -1,0 +1,29 @@
+{#- Villa assistant. With integrations.chatApi off it runs as a guided villa finder on this page's
+    own villa data (no AI, no live agent) and says so; with it on, it talks to /api/chat. -#}
+<button class="chat-launcher" type="button" data-chat-open aria-haspopup="dialog" aria-controls="chatPanel" aria-label="Open the villa finder">
+  {{ icon("chat") }}<span class="chat-launcher__label">Find my villa</span>
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden data-chat>
+  <div class="chat-panel__head">
+    <div>
+      <p class="chat-panel__title" id="chatTitle">Artios villa finder</p>
+      <p class="chat-panel__status" data-chat-status>
+        {%- if site.integrations.chatApi %}Answers from our villa details. A person can take over any time.{% else %}Quick questions, instant matches. Live chat is coming soon; for a person, use WhatsApp.{% endif %}
+      </p>
+    </div>
+    <button class="rail__btn" type="button" data-chat-close aria-label="Close villa finder">{{ icon("close") }}</button>
+  </div>
+  <div class="chat-panel__log" data-chat-log aria-live="polite"></div>
+  <div class="chat-panel__chips" data-chat-chips></div>
+  {%- if site.integrations.chatApi %}
+  <form class="chat-panel__input" data-chat-form>
+    <label class="visually-hidden" for="chatInput">Your message</label>
+    <input class="input" id="chatInput" name="q" autocomplete="off" maxlength="500" placeholder="Ask about villas, dates, pets…">
+    <button class="btn btn--sm" type="submit">Send</button>
+  </form>
+  {%- endif %}
+  <div class="chat-panel__foot">
+    <a class="btn btn--whatsapp btn--sm btn--block" data-chat-handoff href="{{ 'Hello Artios Stays, I need help choosing a villa.' | waLink(site.whatsapp) }}" target="_blank" rel="noopener" data-track-context="chat">{{ icon("whatsapp") }} Talk to a person on WhatsApp</a>
+  </div>
+</div>
+<script type="application/json" id="villaIndex">{{ villas | chatIndex | dump | safe }}</script>

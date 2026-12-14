@@ -17,6 +17,7 @@ initForms();
 initSearch();
 initMisc();
 
+if (document.querySelector("[data-chat]")) import("./modules/chat.js").then(m => m.initChat());
 if (document.querySelector("[data-gallery]")) import("./modules/gallery.js").then(m => m.initGallery());
 if (document.querySelector("[data-hero]")) import("./modules/hero.js").then(m => m.initHero());
 if (document.querySelector("[data-listing]")) import("./modules/listing.js").then(m => m.initListing());
