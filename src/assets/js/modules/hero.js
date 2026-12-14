@@ -10,7 +10,13 @@ export function initHero() {
   const dots = [...hero.querySelectorAll(".hero__dots button")];
   const caption = hero.querySelector("[data-caption]");
   let i = 0, timer;
+  // Slides 2+ ship inside <template> so they don't compete with the first paint.
+  const hydrate = el => el.querySelectorAll("template[data-slide]").forEach(t => t.replaceWith(t.content));
+  const hydrateAll = () => slides.forEach(hydrate);
+  if (document.readyState === "complete") setTimeout(hydrateAll, 1500);
+  else addEventListener("load", () => setTimeout(hydrateAll, 1500), { once: true });
   const show = n => {
+    hydrate(slides[(n + slides.length) % slides.length]);
     slides[i].classList.remove("is-active");
     i = (n + slides.length) % slides.length;
     slides[i].classList.add("is-active");

@@ -18,7 +18,7 @@ preloadImage: "/images/hero-poster.jpg"
   <div class="hero__media">
     {%- asyncEach s in heroSlides %}
     <div class="hero__slide{% if loop.first %} is-active{% endif %}" data-caption="{{ s.caption }}" data-href="{{ s.href | url }}">
-      {% img s.img, "", "100vw", { loading: ("eager" if loop.first else "lazy"), fetchpriority: ("high" if loop.first else undefined) } %}
+      {% if not loop.first %}<template data-slide>{% endif %}{% img s.img, "", "100vw", { loading: ("eager" if loop.first else "lazy"), fetchpriority: ("high" if loop.first else undefined) } %}{% if not loop.first %}</template>{% endif %}
     </div>
     {%- endeach %}
     <video class="hero__video hero__video--fwd" muted playsinline preload="none" poster="/images/hero-poster.jpg" aria-hidden="true" hidden><source src="/videos/hero-pool.mp4" type="video/mp4"></video>

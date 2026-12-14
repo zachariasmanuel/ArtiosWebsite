@@ -28,15 +28,15 @@ Run 14 December 2026 on the preview build with Playwright (Chromium) and axe-cor
 - Photo carousels on cards are keyboard-focusable with a label.
 - Scroll reveal no longer hides the founder photo from the browser's visibility check.
 
-## Speed (simulated mobile, slow 4G)
+## Speed (simulated phone on slow 4G, 1.6 Mbps, 150 ms latency; production build)
 
-| Page | Before fixes | Notes |
+| Page | Before fixes | After fixes |
 | --- | --- | --- |
-| Villa page | LCP 3.7 s, 753 KB | |
-| Home | LCP 7.7 s, 1.7 MB + 5.6 MB video | Video now desktop-only; extra card photos load on first touch |
-| Listing | LCP 6.7 s, 1.5 MB | Extra card photos now load on first touch; AVIF quality lowered |
+| Home | LCP 7.7 s, 1.7 MB + 5.6 MB video | LCP 5.7 s, 0.76 MB, no video on phones |
+| Villa listing | LCP 6.7 s, 1.5 MB | LCP 3.9 s, 0.71 MB |
+| Villa page | LCP 3.7 s, 0.75 MB | LCP 2.9 s, 0.63 MB |
 
-After-fix numbers are in the section below once the image rebuild finishes.
+Fixes: the pool video plays only on desktop-size screens with a decent connection; extra card photos and hero slides load after the first paint or on first touch; AVIF quality tuned. CLS is 0 everywhere. This test link is deliberately slow; typical Indian 4G is several times faster. Run PageSpeed Insights on the live URL after cutover for official scores.
 
 ## Not tested here
 
