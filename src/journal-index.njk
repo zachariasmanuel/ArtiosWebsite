@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+permalink: /journal/index.html
+pageId: journal
+title: "Journal: Goa & Sri Lanka Travel Guides"
+description: "Destination guides and stay ideas from the Artios team in Goa and Sri Lanka."
+---
+{%- set posts = collections.journal | reverse -%}
+{%- set ph = { eyebrow: "Journal", title: "Plan your <em>next escape.</em>", lead: "Destination guides and stay ideas from the people who run the villas.", crumbs: [["Home", "/"], ["Journal"]] } -%}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container">
+    <div class="journal-grid">
+      {%- asyncEach p in posts %}
+      <a class="journal-card" href="{{ p.url | url }}" style="text-decoration:none" data-reveal>
+        <div class="journal-card__media">{% img p.data.image, "", "(min-width: 900px) 33vw, 100vw", { widths: [480, 800] } %}</div>
+        <span class="tag">{{ p.data.tag }}</span>
+        <h2 class="h4">{{ p.data.title }}</h2>
+      </a>
+      {%- endeach %}
+      {%- set guides = [
+        { tag: "Destination", title: "Villas in Goa: Vagator, Assagao, Siolim, Mandrem and Candolim", img: "villas/villa-casa-by-artios-3.jpg", url: "/destinations/goa/" },
+        { tag: "Destination", title: "Villas in Sri Lanka: Weligama, Mirissa and Nuwara Eliya", img: "villas/villa-lake-mountain-by-artios-2.jpg", url: "/destinations/sri-lanka/" },
+        { tag: "Collection", title: "Big-group villas for celebrations, reunions and family trips", img: "villas/rouz-villa-by-artios-3.jpg", url: "/collections/group-villas/" }
+      ] %}
+      {%- asyncEach g in guides %}
+      <a class="journal-card" href="{{ g.url | url }}" style="text-decoration:none" data-reveal>
+        <div class="journal-card__media">{% img g.img, "", "(min-width: 900px) 33vw, 100vw", { widths: [480, 800] } %}</div>
+        <span class="tag">{{ g.tag }}</span>
+        <h2 class="h4">{{ g.title }}</h2>
+      </a>
+      {%- endeach %}
+    </div>
+    {%- if not posts.length %}<p class="muted small" style="margin-top:2rem">Articles are on the way. Until then, the destination and collection guides above are the best place to start.</p>{% endif %}
+  </div>
+</section>

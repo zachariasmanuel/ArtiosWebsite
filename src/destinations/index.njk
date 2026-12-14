@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+permalink: /destinations/index.html
+pageId: destinations
+hero: true
+title: "Villa Destinations: Goa & Sri Lanka"
+description: "Explore Artios villa destinations: North Goa (Vagator, Assagao, Siolim, Mandrem, Candolim) and Sri Lanka (Weligama, Mirissa, Nuwara Eliya)."
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set ph = { eyebrow: "Destinations", title: "Two coastlines, <em>one way of hosting.</em>", lead: "Personally managed villas in North Goa and across Sri Lanka's south coast and hill country.", image: "villas/casa-de-rouz-by-artios-2.jpg", crumbs: [["Home", "/"], ["Destinations"]], short: true } -%}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container">
+    <div class="dest-grid">
+      {%- asyncEach d in destinations %}
+      {%- set dv = villas | where("destination", d.slug) %}
+      <a class="dest-card on-dark" href="{{ ('/destinations/' + d.slug + '/') | url }}" data-reveal style="--d: {{ loop.index0 * 120 }}ms">
+        {% img d.image, "", "(min-width: 768px) 50vw, 100vw" %}
+        <div class="dest-card__body">
+          <span class="dest-card__count">{{ dv | length }} villas</span>
+          <h2 class="h3">{{ d.name }}</h2>
+          <p>{{ d.intro }}</p>
+          <div class="dest-card__areas">{% for a in d.areas %}<span>{{ a }}</span>{% endfor %}</div>
+          <span class="btn btn--ghost-light btn--sm">Explore {{ d.name }} {{ icon("arrow", "btn__arrow") }}</span>
+        </div>
+      </a>
+      {%- endeach %}
+    </div>
+  </div>
+</section>
+{% include "partials/cta-band.njk" %}

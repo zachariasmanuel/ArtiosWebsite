@@ -1,0 +1,1 @@
+{ "layout": "layouts/post.njk", "tags": ["journal"], "permalink": "/journal/{{ page.fileSlug }}/index.html" }

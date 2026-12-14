@@ -9,6 +9,7 @@ const defs = [
     blurb: "A pool that's yours alone, from first swim to midnight dip.",
     test: v => v.features.privatePool,
     cover: "villa-casa-by-artios",
+    query: "features=privatePool",
   },
   {
     slug: "group-villas",
@@ -16,6 +17,7 @@ const defs = [
     blurb: "Room for the whole crew: celebrations, reunions, family getaways.",
     test: v => v.guestsMax >= 8,
     cover: "villa-lake-mountain-by-artios",
+    query: "guests=8",
   },
   {
     slug: "pet-friendly-villas",
@@ -23,6 +25,7 @@ const defs = [
     blurb: "Bring the whole family, four-legged members included.",
     test: v => v.features.petFriendly,
     cover: "mandre-house-by-artios",
+    query: "features=petFriendly",
   },
   {
     slug: "near-the-beach",
@@ -30,6 +33,7 @@ const defs = [
     blurb: "Sand, surf and sundowners, minutes from your door.",
     test: v => v.features.nearBeach,
     cover: "oruwa-by-artios",
+    query: "features=nearBeach",
   },
 ];
 

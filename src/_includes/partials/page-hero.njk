@@ -1,0 +1,16 @@
+{#- Page hero include. Set `ph` before including: { eyebrow, title (HTML ok), lead, image, alt, crumbs: [[label,url],...], short } -#}
+<section class="page-hero{% if not ph.image %} page-hero--plain{% else %}{% if ph.short %} page-hero--short{% endif %} on-dark{% endif %}">
+  {%- if ph.image %}
+  <div class="page-hero__media">{% img ph.image, (ph.alt or ""), "100vw", { loading: "eager", fetchpriority: "high" } %}</div>
+  {%- endif %}
+  <div class="container page-hero__content">
+    {%- if ph.crumbs %}
+    <nav class="breadcrumb{% if ph.image %} breadcrumb--light{% endif %}" aria-label="Breadcrumb"><ol>
+      {%- for c in ph.crumbs %}<li>{% if c[1] %}<a href="{{ c[1] | url }}">{{ c[0] }}</a>{% else %}<span aria-current="page">{{ c[0] }}</span>{% endif %}</li>{% endfor %}
+    </ol></nav>
+    {%- endif %}
+    {%- if ph.eyebrow %}<p class="eyebrow" style="margin-top:1.5rem">{{ ph.eyebrow }}</p>{% endif %}
+    <h1 class="h1"{% if not ph.eyebrow %} style="margin-top:1.25rem"{% endif %}>{{ ph.title | safe }}</h1>
+    {%- if ph.lead %}<p class="lead" style="max-width:46rem">{{ ph.lead | safe }}</p>{% endif %}
+  </div>
+</section>

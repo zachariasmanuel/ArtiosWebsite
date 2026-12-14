@@ -48,7 +48,7 @@
   </main>
   {%- include "partials/footer.njk" %}
   {%- include "partials/whatsapp-fab.njk" %}
-  <script>window.ARTIOS = {{ { whatsapp: site.whatsapp, apiBase: site.apiBase, integrations: site.integrations, base: ('/' | url) } | dump | safe }};</script>
+  <script>window.ARTIOS = {{ { whatsapp: site.whatsapp, email: site.email, apiBase: site.apiBase, integrations: site.integrations, base: ('/' | url) } | dump | safe }};</script>
   <script type="module" src="{{ '/assets/js/main.js' | url }}?v={{ env.buildTime | replace(':','') }}"></script>
   {%- block scripts %}{% endblock %}
 </body>

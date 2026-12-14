@@ -1,0 +1,66 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: destinations
+  size: 1
+  alias: dest
+permalink: "/destinations/{{ dest.slug }}/index.html"
+pageId: destination
+hero: true
+eleventyComputed:
+  title: "Luxury Villas in {{ dest.name }} | Private Pool Stays"
+  description: "{{ dest.intro }} Browse every Artios villa in {{ dest.name }} and request availability directly."
+  ogImage: "{{ dest.image }}"
+  waMessage: "Hello Artios Stays, I'm looking for a villa in {{ dest.name }}."
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set dv = villas | where("destination", dest.slug) -%}
+{%- set ph = { eyebrow: dest.country if dest.country != dest.name else "Destination", title: dest.name, lead: dest.intro, image: dest.image, alt: "", crumbs: [["Home", "/"], ["Destinations", "/destinations/"], [dest.name]] } -%}
+{% include "partials/page-hero.njk" %}
+<section class="section section--tight">
+  <div class="container">
+    <div class="area-strip" data-reveal>
+      <p class="eyebrow">Neighbourhoods</p>
+      <ul class="area-list">
+        {%- for a in dest.areas %}
+        {%- set n = 0 %}{% for v in dv %}{% if a in v.area or v.area in a %}{% set n = n + 1 %}{% endif %}{% endfor %}
+        <li><a href="{{ '/villas.html' | url }}?destination={{ dest.slug }}"><strong>{{ a }}</strong><span>{{ n }} villa{{ "" if n == 1 else "s" }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="section section--tight" aria-labelledby="dv-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text" data-reveal>
+        <p class="eyebrow">Stay in {{ dest.name }}</p>
+        <h2 id="dv-title" class="h2">{{ dv | length }} villas, <em>personally managed.</em></h2>
+      </div>
+      <a class="link-arrow" href="{{ '/villas.html' | url }}?destination={{ dest.slug }}">Filter these villas {{ icon("arrow", "btn__arrow") }}</a>
+    </div>
+    <div class="villa-grid">
+      {%- asyncEach v in dv %}{% set eager = false %}{% include "partials/villa-card.njk" %}{% endeach %}
+    </div>
+  </div>
+</section>
+{%- set others = destinations | except(dest.slug) %}
+<section class="section section--alt section--tight" aria-labelledby="other-dest">
+  <div class="container">
+    <h2 id="other-dest" class="h3" data-reveal>Also explore</h2>
+    <div class="dest-grid dest-grid--single" style="margin-top:1.5rem">
+      {%- asyncEach d in others %}
+      <a class="dest-card dest-card--wide on-dark" href="{{ ('/destinations/' + d.slug + '/') | url }}" data-reveal>
+        {% img d.image, "", "100vw" %}
+        <div class="dest-card__body">
+          <span class="dest-card__count">{{ (villas | where("destination", d.slug)) | length }} villas</span>
+          <h3>{{ d.name }}</h3>
+          <p>{{ d.intro }}</p>
+          <span class="btn btn--ghost-light btn--sm">Explore {{ d.name }} {{ icon("arrow", "btn__arrow") }}</span>
+        </div>
+      </a>
+      {%- endeach %}
+    </div>
+  </div>
+</section>
+{% include "partials/cta-band.njk" %}

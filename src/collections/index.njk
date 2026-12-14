@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+permalink: /collections/index.html
+pageId: collections
+title: "Villa Collections: Private Pool, Group, Pet-Friendly & Beach Villas"
+description: "Shortcuts to the right Artios villa: private pool villas, villas for groups of 8+, pet-friendly villas and villas near the beach in Goa and Sri Lanka."
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set ph = { eyebrow: "Collections", title: "Stays for <em>every kind</em> of trip.", lead: "Each collection is built from our real villa details, so every home in it genuinely fits.", crumbs: [["Home", "/"], ["Collections"]] } -%}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container">
+    <div class="collection-grid">
+      {%- asyncEach c in villaCollections %}
+      <a class="collection-card on-dark" href="{{ ('/collections/' + c.slug + '/') | url }}" data-reveal style="--d: {{ (loop.index0 % 2) * 90 }}ms">
+        {% img "villas/" + c.image, "", "(min-width: 768px) 50vw, 100vw", { widths: [480, 800, 1200] } %}
+        <div class="collection-card__body">
+          <h2 class="h3">{{ c.name }}</h2>
+          <p>{{ c.blurb }}</p>
+          <span class="collection-card__count">{{ c.villas | length }} villas</span>
+        </div>
+      </a>
+      {%- endeach %}
+    </div>
+  </div>
+</section>
+{% include "partials/cta-band.njk" %}

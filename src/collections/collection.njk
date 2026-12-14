@@ -1,0 +1,41 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: villaCollections
+  size: 1
+  alias: col
+permalink: "/collections/{{ col.slug }}/index.html"
+pageId: collection
+hero: true
+eleventyComputed:
+  title: "{{ col.name }} in Goa & Sri Lanka"
+  description: "{{ col.blurb }} {{ col.villas | length }} Artios villas in Goa and Sri Lanka. Request availability directly."
+  ogImage: "villas/{{ col.image }}"
+  waMessage: "Hello Artios Stays, I'm interested in your {{ col.name }}."
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set ph = { eyebrow: "Collection", title: col.name, lead: col.blurb, image: "villas/" + col.image, crumbs: [["Home", "/"], ["Collections", "/collections/"], [col.name]], short: true } -%}
+{% include "partials/page-hero.njk" %}
+<section class="section section--tight" aria-labelledby="cv-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text" data-reveal>
+        <h2 id="cv-title" class="h2">{{ col.villas | length }} villas in this collection</h2>
+      </div>
+      <a class="link-arrow" href="{{ '/villas.html' | url }}?{{ col.query }}">Open in villa search {{ icon("arrow", "btn__arrow") }}</a>
+    </div>
+    <div class="villa-grid">
+      {%- set members = [] %}{% for v in villas %}{% if v.slug in col.villas %}{% set members = (members.push(v), members) %}{% endif %}{% endfor %}
+      {%- asyncEach v in members %}{% set eager = false %}{% include "partials/villa-card.njk" %}{% endeach %}
+    </div>
+  </div>
+</section>
+<section class="section section--alt section--tight" aria-labelledby="oc-title">
+  <div class="container">
+    <h2 id="oc-title" class="h3" data-reveal>More collections</h2>
+    <ul class="chip-links" data-reveal>
+      {%- for c in villaCollections %}{% if c.slug != col.slug %}<li><a class="chip" href="{{ ('/collections/' + c.slug + '/') | url }}">{{ c.name }} <span class="muted small">({{ c.villas | length }})</span></a></li>{% endif %}{% endfor %}
+    </ul>
+  </div>
+</section>
+{% include "partials/cta-band.njk" %}

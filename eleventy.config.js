@@ -52,6 +52,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("json", v => JSON.stringify(v));
   eleventyConfig.addFilter("where", (arr, key, val) => (arr || []).filter(x => x[key] === val));
+  eleventyConfig.addFilter("faqSchema", groups => groups.flatMap(g => g.items).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: String(a).replace(/<[^>]+>/g, "") } })));
   eleventyConfig.addFilter("except", (arr, slug) => (arr || []).filter(x => x.slug !== slug));
   eleventyConfig.addFilter("concat", (a, b) => [...(a || []), ...(b || [])]);
   eleventyConfig.addFilter("featureCount", (vs, k) => vs.filter(v => v.features && v.features[k]).length);

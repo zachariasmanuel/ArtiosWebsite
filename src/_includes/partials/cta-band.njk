@@ -1,0 +1,16 @@
+{%- from "partials/icons.njk" import icon -%}
+<section class="section section--tight" aria-label="Plan your stay">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <p class="eyebrow">Not sure which villa?</p>
+        <h2 class="h2">Tell us your dates. <em>We'll match the villa.</em></h2>
+        <p class="lead">Share your dates, group size and what matters to you. Our team replies personally, usually within the hour.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn--whatsapp btn--lg" href="{{ (waMessage or 'Hello Artios Stays, can you help me choose a villa?') | waLink(site.whatsapp) }}" target="_blank" rel="noopener" data-track="whatsapp">{{ icon("whatsapp") }} Chat on WhatsApp</a>
+        <a class="btn btn--outline btn--lg" href="{{ '/villas.html' | url }}">Browse all villas</a>
+      </div>
+    </div>
+  </div>
+</section>

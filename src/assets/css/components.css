@@ -127,7 +127,7 @@
 .page-hero--short { min-height: min(58vh, 560px); }
 .page-hero__media { position: absolute; inset: 0; z-index: -1; }
 .page-hero__media img, .page-hero__media picture { width: 100%; height: 100%; object-fit: cover; }
-.page-hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,40,36,.45) 0%, rgba(20,40,36,.05) 35%, rgba(20,30,28,.72) 100%); }
+.page-hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,40,36,.5) 0%, rgba(20,40,36,.12) 35%, rgba(20,30,28,.78) 100%), linear-gradient(90deg, rgba(14,26,24,.55) 0%, rgba(14,26,24,0) 65%); }
 .page-hero__content { padding-block: calc(var(--header-h) + 4rem) clamp(3rem, 2rem + 4vw, 6rem); }
 .page-hero .eyebrow { color: var(--c-champagne); }
 .page-hero .lead { color: rgba(255,255,255,.88); }
@@ -279,12 +279,16 @@
 /* ═══════════ Reveal animations (base tier) ═══════════ */
 .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity var(--dur-3) var(--ease-out-expo), transform var(--dur-3) var(--ease-out-expo); transition-delay: var(--d, 0ms); }
 .js [data-reveal="fade"] { transform: none; }
-.js [data-reveal="clip"] { opacity: 1; transform: none; clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--ease-out-expo); transition-delay: var(--d, 0ms); }
+.js [data-reveal="clip"] { opacity: 1; transform: none; }
+.js [data-reveal="clip"] > * { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--ease-out-expo); transition-delay: var(--d, 0ms); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
-.js [data-reveal="clip"].is-in { clip-path: inset(0 0 0 0); }
+.js [data-reveal="clip"].is-in > * { clip-path: inset(0 0 0 0); }
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+  .js [data-reveal="clip"] > * { clip-path: none !important; }
 }
 
 /* ═══════════ Notice / pending integration ═══════════ */
 .notice { display: flex; gap: .75rem; padding: 1rem 1.1rem; border-radius: var(--r-md); background: var(--bg-alt); border: 1px dashed var(--line-strong); font-size: var(--fs-sm); color: var(--fg-muted); }
+.breadcrumb--light ol, .breadcrumb--light [aria-current] { color: rgba(255,255,255,.82); }
+.breadcrumb--light a:hover { color: #fff; }

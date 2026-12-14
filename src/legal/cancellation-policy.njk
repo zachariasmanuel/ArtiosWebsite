@@ -1,0 +1,24 @@
+---
+layout: layouts/legal.njk
+permalink: /cancellation-policy/index.html
+pageId: legal
+title: "Cancellation Policy"
+description: "Artios Stays cancellation and refund policy for villa bookings in Goa and Sri Lanka."
+intro: "The policy below is the one published on each of our villa pages. Your confirmation message always states the policy that applies to your booking."
+updated: "14 December 2026"
+---
+{%- set policy = (villas | where("slug", "rouz-villa-by-artios"))[0].cancellationPolicy -%}
+<h2>Standard policy</h2>
+<ul>
+{%- for p in policy %}<li>{{ p | safe }}</li>{% endfor %}
+</ul>
+<p>* Rescheduling depends on availability for your new dates. Ask our team before cancelling; we'll always try to move your stay first.</p>
+<h2>Villas this applies to</h2>
+<ul>
+{%- for v in villas %}{% if v.cancellationPolicy | length %}<li><a href="{{ ('/villas/' + v.slug + '.html') | url }}">{{ v.name }}</a>, {{ v.area }}</li>{% endif %}{% endfor %}
+</ul>
+{%- for v in villas %}{% if not (v.cancellationPolicy | length) %}
+<p>For <a href="{{ ('/villas/' + v.slug + '.html') | url }}">{{ v.name }}</a>, the cancellation terms are shared with you before you confirm.</p>
+{%- endif %}{% endfor %}
+<h2>How to cancel</h2>
+<p>Message us on WhatsApp at {{ site.whatsappDisplay }} or email <a href="mailto:{{ site.email }}">{{ site.email }}</a> with your name and dates. The date we receive your message is the date used for any refund.</p>

@@ -1,0 +1,48 @@
+---
+layout: layouts/base.njk
+permalink: /faqs/index.html
+pageId: faqs
+title: "FAQs | Booking an Artios Villa in Goa & Sri Lanka"
+description: "How booking works at Artios Stays: availability requests, rates, check-in times, pets, groups, cancellations and villa management for owners."
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set petCount = villas | featureCount("petFriendly") -%}
+{%- set faqGroups = [
+  { title: "Booking a stay", items: [
+    ["How do I book a villa?", "Pick a villa, choose your dates and party size, and press <em>Request availability</em>. Our team checks the calendar and replies personally with availability and a quote. Your stay is only confirmed once our team confirms it with you; sending a request doesn't charge anything."],
+    ["Why don't you show prices online?", "Rates change with the season, the length of stay and group size, so we quote each request personally rather than show a number that might be wrong. Ask on WhatsApp for the fastest answer."],
+    ["How quickly will you reply?", "We aim to reply within the hour during the day. WhatsApp is the fastest way to reach us."],
+    ["Can I book on Airbnb or other platforms instead?", "Some of our villas are also listed on booking platforms. Booking direct lets you speak to our team from the start. Ask us and we'll point you to the right option for your dates."]
+  ]},
+  { title: "During your stay", items: [
+    ["What are the check-in and check-out times?", "For most villas, check-in is after 2 PM and check-out is before 11 AM. Each villa page lists its own house rules."],
+    ["Are pets allowed?", petCount + " of our villas welcome pets. See the <a href=\"" + ('/collections/pet-friendly-villas/' | url) + "\">pet-friendly collection</a>, and mention your pet when you enquire."],
+    ["Can we have visitors or host a party?", "Only registered guests can stay, and parties or loud music aren't permitted late at night. The exact rules are on each villa page under House rules."],
+    ["Can you arrange a chef, taxi or scooter?", "Many villas offer a chef on request, and our team can help with local arrangements. Mention what you need in your request."]
+  ]},
+  { title: "Cancellations", items: [
+    ["What is the cancellation policy?", "See our <a href=\"" + ('/cancellation-policy/' | url) + "\">cancellation policy</a>. The policy for your villa is also shown on its page and confirmed in writing when your booking is confirmed."]
+  ]},
+  { title: "For villa owners", items: [
+    ["Do you manage villas for owners?", "Yes. We handle pricing, listings, guests, housekeeping and monthly payouts in Goa and Sri Lanka. <a href=\"" + ('/partner-with-us.html' | url) + "\">Tell us about your property</a>."]
+  ]}
+] -%}
+{%- set ph = { eyebrow: "Help", title: "Questions, <em>answered.</em>", lead: "Everything about requesting a stay, house rules and cancellations. Can't find it? Ask us on WhatsApp.", crumbs: [["Home", "/"], ["FAQs"]] } -%}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container container--narrow">
+    {%- for g in faqGroups %}
+    <h2 class="h3 faq-group__title" data-reveal>{{ g.title }}</h2>
+    <div class="accordion" data-reveal>
+      {%- for q in g.items %}
+      <details><summary>{{ q[0] }}</summary><p>{{ q[1] | safe }}</p></details>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "FAQPage",
+  "mainEntity": faqGroups | faqSchema
+} | dump | safe }}</script>
+{% include "partials/cta-band.njk" %}

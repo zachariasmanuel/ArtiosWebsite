@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+pageId: post
+---
+{%- set ph = { eyebrow: tag or "Journal", title: title, lead: description, image: image, alt: imageAlt, crumbs: [["Home", "/"], ["Journal", "/journal/"], [title]], short: true } -%}
+{% include "partials/page-hero.njk" %}
+<article class="section">
+  <div class="container container--narrow prose">
+    <p class="small muted"><time datetime="{{ page.date | isoDate }}">{{ page.date | isoDate }}</time></p>
+    {{ content | safe }}
+  </div>
+</article>
+{% include "partials/cta-band.njk" %}

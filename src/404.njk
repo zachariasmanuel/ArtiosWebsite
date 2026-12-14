@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+permalink: /404.html
+pageId: notfound
+title: "Page not found"
+description: "This page doesn't exist. Browse Artios villas in Goa and Sri Lanka."
+eleventyExcludeFromCollections: true
+noindex: true
+---
+{%- from "partials/icons.njk" import icon -%}
+<section class="page-hero page-hero--plain">
+  <div class="container page-hero__content">
+    <p class="eyebrow">404</p>
+    <h1 class="h1">This page has <em>checked out.</em></h1>
+    <p class="lead">The link may be old or mistyped. Here's where to go instead.</p>
+    <div class="hero-cta-row" style="padding:0;margin-top:1.5rem">
+      <a class="btn btn--lg" href="{{ '/villas.html' | url }}">Browse all villas {{ icon("arrow", "btn__arrow") }}</a>
+      <a class="btn btn--outline btn--lg" href="{{ '/' | url }}">Go to the homepage</a>
+      <a class="btn btn--whatsapp btn--lg" href="{{ 'Hello Artios Stays, I was looking for a page on your website.' | waLink(site.whatsapp) }}" target="_blank" rel="noopener">{{ icon("whatsapp") }} Ask us</a>
+    </div>
+  </div>
+</section>

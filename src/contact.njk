@@ -1,0 +1,43 @@
+---
+layout: layouts/base.njk
+permalink: /contact.html
+pageId: contact
+title: "Contact Artios Stays | WhatsApp, Phone & Email"
+description: "Talk to a real person at Artios Stays about a villa stay or managing your property in Goa or Sri Lanka. WhatsApp, call or email us."
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set ph = { eyebrow: "Get in touch", title: "A real person reads <em>every message here.</em>", lead: "Whether you're planning a stay or thinking about your own property, tell us what's on your mind.", crumbs: [["Home", "/"], ["Contact"]] } -%}
+{% include "partials/page-hero.njk" %}
+<section class="section" aria-labelledby="reach-title">
+  <div class="container form-split">
+    <div>
+      <p class="eyebrow" data-reveal>Reach us</p>
+      <h2 id="reach-title" class="h2" data-reveal>However you'd rather talk, <em>we're listening.</em></h2>
+      <div class="contact-cards">
+        <a class="contact-card" href="{{ 'Hello Artios Stays, I have a question.' | waLink(site.whatsapp) }}" target="_blank" rel="noopener" data-track-context="contact" data-reveal>
+          {{ icon("whatsapp") }}<span><strong>WhatsApp</strong><span>{{ site.whatsappDisplay }} · fastest reply</span></span>
+        </a>
+        <a class="contact-card" href="tel:{{ site.phone }}" data-reveal style="--d:60ms">{{ icon("phone") }}<span><strong>Call</strong><span>{{ site.whatsappDisplay }}</span></span></a>
+        <a class="contact-card" href="mailto:{{ site.email }}" data-reveal style="--d:120ms">{{ icon("mail") }}<span><strong>Email</strong><span>{{ site.email }}</span></span></a>
+        <a class="contact-card" href="{{ site.instagram }}" target="_blank" rel="noopener" data-reveal style="--d:180ms">{{ icon("instagram") }}<span><strong>Instagram</strong><span>{{ site.instagramHandle }}</span></span></a>
+      </div>
+      <p class="small muted" data-reveal>Looking for a stay? The quickest route is a villa page: pick your dates and press <em>Request availability</em>. Own a villa? Head to <a href="{{ '/partner-with-us.html' | url }}">Partner with us</a>.</p>
+    </div>
+    <form class="lead-form card-form" data-lead-form data-form-type="contact" novalidate data-reveal>
+      <h3 class="h4">Send us a message</h3>
+      <div class="field"><label for="ct-name">Your name</label><input class="input" id="ct-name" name="name" autocomplete="name" required maxlength="80"><span class="field__error" id="ct-name-err"></span></div>
+      <div class="field-row">
+        <div class="field"><label for="ct-email">Email</label><input class="input" id="ct-email" name="email" type="email" autocomplete="email" required maxlength="120"><span class="field__error" id="ct-email-err"></span></div>
+        <div class="field"><label for="ct-phone">Phone <span class="muted">(optional)</span></label><input class="input" id="ct-phone" name="phone" type="tel" autocomplete="tel" maxlength="20"><span class="field__error" id="ct-phone-err"></span></div>
+      </div>
+      <div class="field"><label for="ct-subject">What's this about?</label>
+        <select class="select" id="ct-subject" name="subject"><option>Planning a stay</option><option>A booking I already have</option><option>Managing my property</option><option>Something else</option></select></div>
+      <div class="field"><label for="ct-msg">Message</label><textarea class="textarea" id="ct-msg" name="message" rows="5" required maxlength="2000" placeholder="Tell us more…"></textarea><span class="field__error" id="ct-msg-err"></span></div>
+      <div class="hp" aria-hidden="true"><label>Leave empty<input name="company" tabindex="-1" autocomplete="off"></label></div>
+      <label class="checkbox"><input type="checkbox" name="consent" required> <span>I agree that Artios Stays may reply to me about this message. See our <a href="{{ '/privacy-policy/' | url }}">privacy policy</a>.</span></label>
+      <span class="field__error" data-consent-err></span>
+      <button class="btn btn--lg btn--block" type="submit">Send message {{ icon("arrow", "btn__arrow") }}</button>
+      <div class="form-status" role="status" aria-live="polite" data-status></div>
+    </form>
+  </div>
+</section>

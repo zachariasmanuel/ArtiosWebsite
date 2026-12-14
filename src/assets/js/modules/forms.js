@@ -29,6 +29,8 @@ const rules = {
   phone: v => v.replace(/[^\d]/g, "").length >= 8 || "Please enter a phone number we can reach you on.",
   checkIn: v => !!v || "Choose a check-in date.",
   checkOut: v => !!v || "Choose a check-out date.",
+  location: v => v.trim().length >= 2 || "Where is the property?",
+  message: v => v.trim().length >= 5 || "Please add a short message.",
 };
 
 function setError(form, input, msg) {
@@ -80,6 +82,7 @@ async function postEnquiry(payload) {
 
 export function initForms() {
   initCounters();
+  initLeadForms();
   const s = readSearch();
 
   document.querySelectorAll("[data-enquiry-form]").forEach(form => {
@@ -134,6 +137,50 @@ export function initForms() {
       } finally {
         btn.disabled = false;
       }
+    });
+  });
+}
+
+const leadMessages = {
+  owner: d => [
+    "Hello Artios Stays, I'd like to talk about managing my property.",
+    `Name: ${d.name}`, `Location: ${d.location}`,
+    d.propertyType && `Type: ${d.propertyType}`, d.rooms && `Bedrooms: ${d.rooms}`,
+    d.listingStatus && `Currently: ${d.listingStatus}`, d.message && `Notes: ${d.message}`,
+  ],
+  contact: d => [`Hello Artios Stays, ${d.subject ? `(${d.subject}) ` : ""}${d.message}`, `Name: ${d.name}`],
+};
+
+function initLeadForms() {
+  document.querySelectorAll("[data-lead-form]").forEach(form => {
+    const type = form.dataset.formType;
+    let started = false;
+    form.addEventListener("focusin", () => { if (!started) { started = true; track("enquiry_start", { form: type }); } });
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const status = form.querySelector("[data-status]");
+      status.className = "form-status"; status.textContent = "";
+      if (!validate(form)) return;
+      const d = Object.fromEntries(new FormData(form));
+      if (d.company) return; // honeypot
+      delete d.company;
+      const btn = form.querySelector("[type=submit]");
+      btn.disabled = true;
+      const link = wa((leadMessages[type] || leadMessages.contact)(d).filter(Boolean).join("\n"));
+      try {
+        let ref = "";
+        if (A.integrations && A.integrations.enquiryApi) ref = (await postEnquiry({ type, ...d, page: location.pathname })).ref || "";
+        track("generate_lead", { form: type, method: ref ? "api" : "whatsapp" }, "Lead");
+        status.className = "form-status form-status--ok";
+        status.innerHTML = ref
+          ? `<strong>Thank you, ${escapeHtml(d.name.split(" ")[0])}.</strong> Your message (ref ${ref}) has reached our team and we'll reply personally. <a href="${link}" target="_blank" rel="noopener">Continue on WhatsApp</a> for a faster reply.`
+          : `<strong>Almost done.</strong> We've opened WhatsApp with your message filled in. Just press send and our team will reply personally. <a href="${link}" target="_blank" rel="noopener">Open WhatsApp again</a>`;
+        if (!ref) window.open(link, "_blank", "noopener");
+        if (ref) form.reset();
+      } catch (err) {
+        status.className = "form-status form-status--err";
+        status.innerHTML = `Sorry, something went wrong. Please <a href="${link}" target="_blank" rel="noopener">send it on WhatsApp</a> or email <a href="mailto:${A.email || ""}">${escapeHtml(A.email || "us")}</a>.`;
+      } finally { btn.disabled = false; }
     });
   });
 }

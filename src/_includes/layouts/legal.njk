@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+---
+{%- set ph = { eyebrow: "Policies", title: heading or title, lead: intro, crumbs: [["Home", "/"], [heading or title]] } -%}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container container--narrow prose legal">
+    {%- if draft %}
+    <p class="notice" role="note"><strong>Draft for review.</strong> This page is a starting template written for Artios Stays and must be reviewed (ideally by a lawyer) before it goes live.</p>
+    {%- endif %}
+    <p class="small muted">Last updated: {{ updated }}</p>
+    {{ content | safe }}
+  </div>
+</section>

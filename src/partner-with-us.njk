@@ -1,0 +1,132 @@
+---
+layout: layouts/base.njk
+permalink: /partner-with-us.html
+pageId: partner
+hero: true
+title: "Villa Management in Goa & Sri Lanka | Partner With Artios"
+description: "Own a villa in Goa or Sri Lanka? Artios handles pricing, listings, guests, housekeeping and monthly payouts with transparent reporting. Tell us about your property."
+ogImage: "partner-hero.jpg"
+waMessage: "Hello Artios Stays, I own a property and would like to know about your villa management."
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set ph = { eyebrow: "Partner with us", title: "From your first walkthrough to your first payout, <em>we run the villa.</em>", lead: "Artios manages every guest, every rate and every rupee, so ownership finally feels like income, not a second job.", image: "partner-hero.jpg", alt: "Illuminated entrance walkway of an Artios-managed villa at night", crumbs: [["Home", "/"], ["Partner With Us"]] } -%}
+{% include "partials/page-hero.njk" %}
+<div class="container hero-cta-row">
+  <a class="btn btn--lg" href="#owner-form">Tell us about your villa {{ icon("arrow", "btn__arrow") }}</a>
+  <a class="btn btn--whatsapp btn--lg" href="{{ waMessage | waLink(site.whatsapp) }}" target="_blank" rel="noopener" data-track-context="owner">{{ icon("whatsapp") }} WhatsApp us</a>
+</div>
+<section class="section" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text" data-reveal>
+        <p class="eyebrow">The process</p>
+        <h2 id="process-title" class="h2">From the day you sign up to the day your first guest checks in, <em>we handle everything.</em></h2>
+      </div>
+    </div>
+    {%- set steps = [
+      { t: "We get to know your villa", p: "Before a single photo is taken, we sit with the space (light, layout, what makes it worth booking) and build a plan around it, not a template.", l: ["On-site visit with the owner", "Photography and listing assets scoped", "Ideal guest profile defined", "Go-live checklist agreed together"] },
+      { t: "We set the price and put it out there", p: "The right platform, the right price, the right first impression, set and re-set as the season moves.", l: ["Channels matched to the property", "Seasonal rate calendar built and maintained", "Copy and gallery polished for conversion", "Performance watched closely after go-live"] },
+      { t: "Your guests are looked after, always", p: "From the first enquiry to the last checkout, you're never the one picking up the phone at 11pm.", l: ["Enquiry and booking desk", "Check-in and on-ground house support", "Issues resolved locally, in real time", "Checkout and turnover handled end to end"] },
+      { t: "Your income lands, on time, every month", p: "No hidden cuts, no vague reporting. A monthly payout, on time, with the numbers to back it up.", l: ["Monthly owner payouts", "Transparent performance notes", "Regular occupancy and rate reviews", "Incentives that stay aligned with yours"] }
+    ] %}
+    <ol class="steps">
+      {%- for s in steps %}
+      <li class="step" data-reveal style="--d: {{ (loop.index0 % 2) * 90 }}ms">
+        <span class="step__num">0{{ loop.index }}</span>
+        <h3 class="h4">{{ s.t }}</h3>
+        <p>{{ s.p }}</p>
+        <ul class="ticks">{% for i in s.l %}<li>{{ icon("check") }} {{ i }}</li>{% endfor %}</ul>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="get-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text" data-reveal>
+        <p class="eyebrow">What you get</p>
+        <h2 id="get-title" class="h2">Everything your villa needs to perform, <em>taken care of.</em></h2>
+      </div>
+    </div>
+    {%- set gets = [
+      ["Revenue optimisation", "We make sure your property earns what it should, not just what it happens to get."],
+      ["Smart pricing strategy", "Rates that move with demand so you never leave money on the table."],
+      ["Guest coordination", "Every guest interaction handled professionally, from booking to checkout."],
+      ["Repeat booking focus", "We work to bring guests back so occupancy stays consistent."],
+      ["Quality guest screening", "We only let in guests who will treat your property with the respect it deserves."],
+      ["Performance reporting", "Monthly reports so you always know exactly how your property is performing."]
+    ] %}
+    <div class="pillars pillars--3">
+      {%- for g in gets %}
+      <div class="pillar" data-reveal style="--d: {{ (loop.index0 % 3) * 90 }}ms"><span class="pillar__num">0{{ loop.index }}</span><h3>{{ g[0] }}</h3><p>{{ g[1] }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+<section class="section" aria-labelledby="owners-title">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <div class="section-head__text" data-reveal>
+        <p class="eyebrow eyebrow--center">Owner diaries</p>
+        <h2 id="owners-title" class="h2">What our owners say</h2>
+      </div>
+    </div>
+    <div class="owner-quotes">
+      {%- for t in testimonials.owners %}
+      <figure class="quote quote--card" data-reveal style="--d: {{ loop.index0 * 90 }}ms"><blockquote>{{ t.quote }}</blockquote><figcaption><strong>{{ t.name }}</strong> · Villa owner</figcaption></figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+<section class="section section--forest on-dark" aria-labelledby="work-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text" data-reveal>
+        <p class="eyebrow">Where we work</p>
+        <h2 id="work-title" class="h2">Managing villas across <em>two coastlines.</em></h2>
+        <p class="lead">We're actively looking to partner with more villas across both coastlines. If you have the property, we have the systems to make it work.</p>
+      </div>
+    </div>
+    <div class="why">
+      <div class="why__item" data-reveal><div class="why__num why__num--word">Goa</div><p class="why__label">Beachfront and courtyard-pool villas, from cosy couples' stays to homes built for the whole group.</p></div>
+      <div class="why__item" data-reveal style="--d:90ms"><div class="why__num why__num--word">Sri Lanka</div><p class="why__label">Garden houses and sundowner cottages, minutes from the bay, built for slow mornings.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="owner-form" aria-labelledby="form-title">
+  <div class="container form-split">
+    <div data-reveal>
+      <p class="eyebrow">Get started</p>
+      <h2 id="form-title" class="h2">Tell us about your villa and we'll get back to you <em>within 24 hours.</em></h2>
+      <p class="lead">No commitment required. Just a conversation to see if we're the right fit for each other. Fill in your details and someone from our team will reach out personally, or skip straight to WhatsApp.</p>
+      <ul class="contact-list">
+        <li><a href="{{ waMessage | waLink(site.whatsapp) }}" target="_blank" rel="noopener" data-track-context="owner">{{ icon("whatsapp") }} {{ site.whatsappDisplay }}</a></li>
+        <li><a href="mailto:{{ site.email }}">{{ icon("mail") }} {{ site.email }}</a></li>
+      </ul>
+    </div>
+    <form class="lead-form card-form" data-lead-form data-form-type="owner" novalidate data-reveal>
+      <div class="field-row">
+        <div class="field"><label for="ow-name">Full name</label><input class="input" id="ow-name" name="name" autocomplete="name" required maxlength="80"><span class="field__error" id="ow-name-err"></span></div>
+        <div class="field"><label for="ow-phone">WhatsApp number</label><input class="input" id="ow-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20"><span class="field__error" id="ow-phone-err"></span></div>
+      </div>
+      <div class="field"><label for="ow-email">Email</label><input class="input" id="ow-email" name="email" type="email" autocomplete="email" required maxlength="120"><span class="field__error" id="ow-email-err"></span></div>
+      <div class="field-row">
+        <div class="field"><label for="ow-location">Property location</label><input class="input" id="ow-location" name="location" required maxlength="120" placeholder="e.g. Assagao, Goa or Galle, Sri Lanka"><span class="field__error" id="ow-location-err"></span></div>
+        <div class="field"><label for="ow-type">Property type</label>
+          <select class="select" id="ow-type" name="propertyType"><option value="">Select one</option><option>Independent Villa</option><option>Serviced Apartment</option><option>Boutique Homestay</option><option>Other</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="ow-rooms">Number of bedrooms</label><input class="input" id="ow-rooms" name="rooms" type="number" min="1" max="50" inputmode="numeric"></div>
+        <div class="field"><label for="ow-status">Current listing status</label>
+          <select class="select" id="ow-status" name="listingStatus"><option value="">Select one</option><option>Not listed anywhere yet</option><option>Self-managed on OTAs</option><option>Managed by another company</option></select></div>
+      </div>
+      <div class="field"><label for="ow-msg">Message <span class="muted">(optional)</span></label><textarea class="textarea" id="ow-msg" name="message" rows="3" maxlength="1500" placeholder="Anything else we should know?"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Leave empty<input name="company" tabindex="-1" autocomplete="off"></label></div>
+      <label class="checkbox"><input type="checkbox" name="consent" required> <span>I agree that Artios Stays may contact me about my property. See our <a href="{{ '/privacy-policy/' | url }}">privacy policy</a>.</span></label>
+      <span class="field__error" data-consent-err></span>
+      <button class="btn btn--lg btn--block" type="submit">Send my property details {{ icon("arrow", "btn__arrow") }}</button>
+      <div class="form-status" role="status" aria-live="polite" data-status></div>
+    </form>
+  </div>
+</section>

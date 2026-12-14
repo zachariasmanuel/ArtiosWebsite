@@ -1,0 +1,84 @@
+---
+layout: layouts/base.njk
+permalink: /about.html
+pageId: about
+hero: true
+title: "About Artios Stays | Personally Managed Villas in Goa & Sri Lanka"
+description: "Artios Stays was started by Shweta to run villas the way they deserve: on-ground teams, a reservations desk that answers, and honest listings across Goa and Sri Lanka."
+ogImage: "founder-shweta.jpg"
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set ph = { eyebrow: "About Artios", title: "One woman, one villa, and a refusal to <em>let it sit empty.</em>", lead: "Boutique stays along two coastlines, still run the way they started: personally.", image: "villas/bloom-villa-by-artios-2.jpg", crumbs: [["Home", "/"], ["About"]] } -%}
+{% include "partials/page-hero.njk" %}
+<section class="section" aria-labelledby="founder-title">
+  <div class="container founder">
+    <figure class="founder__media" data-reveal="clip">
+      {% img "founder-shweta.jpg", "Shweta, Founder & CEO of Artios Stays", "(min-width: 900px) 40vw, 100vw" %}
+      <figcaption><strong>{{ site.founder }}</strong> · Founder &amp; CEO</figcaption>
+    </figure>
+    <div class="founder__body">
+      <p class="eyebrow" data-reveal>Founder</p>
+      <h2 id="founder-title" class="h2" data-reveal>Handing over your home to strangers shouldn't feel like <em>a leap of faith.</em></h2>
+      <div class="prose" data-reveal>
+        <p>Artios didn't come from a real estate background. It came from three years of learning the rental market in Goa, sale by sale, listing by listing, until the gaps became impossible to ignore. Most property management was built for spreadsheets, not for the people living in the space or the owner who'd trusted it to someone else.</p>
+        <p>So it was built differently: on-ground teams who know each property by name, a reservations desk that actually answers, and a founder who still reads the reviews herself.</p>
+        <p>Years later, Artios manages homes across two coastlines. The size has changed. The way it's run hasn't.</p>
+      </div>
+      <blockquote class="pull-quote" data-reveal>“I'd rather answer every guest message myself than let a home I care about become just another listing nobody's watching.”<cite>{{ site.founder }}, Founder</cite></blockquote>
+    </div>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="way-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text" data-reveal>
+        <p class="eyebrow">The Artios way</p>
+        <h2 id="way-title" class="h2">What we actually do <em>differently.</em></h2>
+      </div>
+    </div>
+    {%- set way = [
+      ["Fair, not just cheap", "Owners keep the lion's share of every booking, every time. Priced honestly enough that we'd be comfortable paying it ourselves."],
+      ["Never just listed", "Every villa is walked through in person before it goes live, and looked after long after the first booking lands."],
+      ["Your win is ours", "We grow only when owners earn more and guests want to come back. That math hasn't changed since villa number one."],
+      ["Nothing hidden", "Real photos, honest listings, and a monthly report you can actually read. What owners see is what they get."],
+      ["A villa, not a room", "Space, privacy, a proper kitchen. Every stay is a full home, never a room with a hotel logo on the towels."]
+    ] %}
+    <div class="pillars pillars--3">
+      {%- for p in way %}
+      <div class="pillar" data-reveal style="--d: {{ (loop.index0 % 3) * 90 }}ms">
+        <span class="pillar__num">0{{ loop.index }}</span>
+        <h3>{{ p[0] }}</h3>
+        <p>{{ p[1] }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+<section class="section section--forest on-dark" aria-labelledby="where-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text" data-reveal>
+        <p class="eyebrow">Where we host</p>
+        <h2 id="where-title" class="h2">{{ villas | length }} homes across <em>two coastlines.</em></h2>
+      </div>
+      <a class="btn btn--champagne" href="{{ '/villas.html' | url }}" data-reveal>See every villa {{ icon("arrow", "btn__arrow") }}</a>
+    </div>
+    <div class="why">
+      {%- for d in destinations %}
+      <a class="why__item why__item--link" href="{{ ('/destinations/' + d.slug + '/') | url }}" data-reveal style="--d: {{ loop.index0 * 90 }}ms"><div class="why__num">{{ (villas | where("destination", d.slug)) | length }}</div><p class="why__label">Villas in {{ d.name }}: {{ d.areas | join(", ") }}</p></a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+<section class="section section--tight" aria-labelledby="owner-title">
+  <div class="container">
+    <div class="owner-band on-dark" data-reveal>
+      <div class="owner-band__media">{% img "partner-hero.jpg", "Illuminated entrance of an Artios-managed villa at night", "(min-width: 900px) 55vw, 100vw" %}</div>
+      <div class="owner-band__body">
+        <p class="eyebrow">For villa owners</p>
+        <h2 id="owner-title" class="h2">Curious what Artios could do <em>with your property?</em></h2>
+        <div><a class="btn btn--champagne btn--lg" href="{{ '/partner-with-us.html' | url }}">Partner with Artios {{ icon("arrow", "btn__arrow") }}</a></div>
+      </div>
+    </div>
+  </div>
+</section>
