@@ -1,0 +1,16 @@
+{
+  "name": "artios-stays",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Artios Stays website (Eleventy static build)",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve --port=8080",
+    "clean": "rm -rf _site"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^6.0.4"
+  }
+}

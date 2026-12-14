@@ -1,0 +1,13 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+User-agent: *
+{%- if env.preview %}
+Disallow: /
+{%- else %}
+Allow: /
+Disallow: /staging/
+{%- endif %}
+
+Sitemap: {{ site.url }}/sitemap.xml

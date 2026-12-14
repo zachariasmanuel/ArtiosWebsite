@@ -1,0 +1,55 @@
+{%- from "partials/icons.njk" import icon -%}
+{%- set pageTitle = (title + " | " + site.name) if title else (site.name + " | Boutique Villas in Goa & Sri Lanka") -%}
+{%- set pageDesc = description or site.description -%}
+{%- set canonical = site.url + page.url -%}
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDesc }}">
+  {%- if env.preview or noindex %}
+  <meta name="robots" content="noindex, nofollow">
+  {%- endif %}
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ ogTitle or pageTitle }}">
+  <meta property="og:description" content="{{ pageDesc }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ site.url }}/images/{{ ogImage or 'hero-poster.jpg' }}">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ ogTitle or pageTitle }}">
+  <meta name="twitter:description" content="{{ pageDesc }}">
+  <meta name="twitter:image" content="{{ site.url }}/images/{{ ogImage or 'hero-poster.jpg' }}">
+  <meta name="theme-color" content="#294D45">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | url }}">
+  <link rel="preload" href="{{ '/assets/fonts/CormorantGaramond-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/Manrope-normal-400-700.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  {%- if preloadImage %}
+  <link rel="preload" as="image" href="{{ preloadImage }}" fetchpriority="high">
+  {%- endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | url }}?v={{ env.buildTime | replace(':','') }}">
+  <script>document.documentElement.classList.add('js');</script>
+  {%- block head %}{% endblock %}
+  {%- include "partials/schema-org.njk" %}
+  {%- if schema %}
+  <script type="application/ld+json">{{ schema | dump | safe }}</script>
+  {%- endif %}
+</head>
+<body class="{{ bodyClass }}{% if hero %} has-hero{% endif %}" data-page="{{ pageId or page.fileSlug }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {%- include "partials/header.njk" %}
+  <main id="main">
+    {{ content | safe }}
+  </main>
+  {%- include "partials/footer.njk" %}
+  {%- include "partials/whatsapp-fab.njk" %}
+  <script>window.ARTIOS = {{ { whatsapp: site.whatsapp, apiBase: site.apiBase, integrations: site.integrations, base: ('/' | url) } | dump | safe }};</script>
+  <script type="module" src="{{ '/assets/js/main.js' | url }}?v={{ env.buildTime | replace(':','') }}"></script>
+  {%- block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,6 @@
+{%- set waText = waMessage or "Hello Artios Stays, I found you on your website and would like some help planning a stay." -%}
+<div class="wa-fab">
+  <a class="wa-fab__btn" id="waFab" href="{{ waText | waLink(site.whatsapp) }}" target="_blank" rel="noopener"
+     aria-label="Chat with Artios Stays on WhatsApp" data-track="whatsapp_click" data-track-context="fab" data-wa-base="{{ waText }}">{{ icon("whatsapp") }}</a>
+  <span class="wa-fab__tip" aria-hidden="true">Chat with us on WhatsApp</span>
+</div>

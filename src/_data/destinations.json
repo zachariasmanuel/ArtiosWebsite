@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "goa",
+    "name": "Goa",
+    "country": "India",
+    "image": "villas/rouz-villa-by-artios.jpg",
+    "intro": "North Goa's quieter lanes, from the cliffs of Vagator to the art cafés of Assagao and the slow beaches of Mandrem.",
+    "areas": ["Vagator", "Assagao", "Siolim", "Mandrem", "Candolim–Nerul"]
+  },
+  {
+    "slug": "sri-lanka",
+    "name": "Sri Lanka",
+    "country": "Sri Lanka",
+    "image": "villas/villa-lake-mountain-by-artios.jpg",
+    "intro": "From the surf bays of Weligama and Mirissa on the south coast to the cool tea-country air of Nuwara Eliya.",
+    "areas": ["Weligama", "Mirissa", "Nuwara Eliya"]
+  }
+]

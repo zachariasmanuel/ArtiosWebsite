@@ -1,0 +1,58 @@
+{
+  "name": "Artios Stays",
+  "url": "https://www.theartiosstays.com",
+  "tagline": "Villas that feel lived in, not checked in.",
+  "description": "Personally managed boutique villas in Goa and Sri Lanka. Book direct with a team that actually picks up the phone.",
+  "whatsapp": "917709589459",
+  "whatsappDisplay": "+91 77095 89459",
+  "phone": "+917709589459",
+  "email": "stayartios@gmail.com",
+  "instagram": "https://www.instagram.com/artiosstays",
+  "instagramHandle": "@artiosstays",
+  "founder": "Shweta",
+  "apiBase": "https://api.theartiosstays.com",
+  "integrations": {
+    "enquiryApi": false,
+    "chatApi": false,
+    "ga4Id": "",
+    "metaPixelId": "",
+    "gtmId": "",
+    "turnstileSiteKey": ""
+  },
+  "nav": [
+    {
+      "label": "Villas",
+      "url": "/villas.html"
+    },
+    {
+      "label": "Destinations",
+      "url": "/destinations/",
+      "children": [
+        {
+          "label": "Goa",
+          "url": "/destinations/goa/"
+        },
+        {
+          "label": "Sri Lanka",
+          "url": "/destinations/sri-lanka/"
+        }
+      ]
+    },
+    {
+      "label": "Collections",
+      "url": "/collections/"
+    },
+    {
+      "label": "About",
+      "url": "/about.html"
+    },
+    {
+      "label": "Partner With Us",
+      "url": "/partner-with-us.html"
+    },
+    {
+      "label": "Contact",
+      "url": "/contact.html"
+    }
+  ]
+}

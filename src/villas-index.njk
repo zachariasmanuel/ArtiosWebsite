@@ -1,0 +1,96 @@
+---
+layout: layouts/base.njk
+permalink: /villas.html
+pageId: listing
+title: "Luxury Villas in Goa & Sri Lanka with Private Pools"
+description: "Browse all Artios villas in Goa and Sri Lanka. Filter by destination, guests, bedrooms, private pool and pet-friendly stays, then request availability directly."
+---
+{%- from "partials/icons.njk" import icon -%}
+<section class="page-hero page-hero--plain">
+  <div class="container page-hero__content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="{{ '/' | url }}">Home</a></li><li><span aria-current="page">Villas</span></li></ol></nav>
+    <h1 class="h1" style="margin-top:1.25rem">Find your <em>villa.</em></h1>
+    <p class="lead">{{ villas | length }} personally managed homes across Goa and Sri Lanka. Filter by what matters to you, then request availability. We confirm dates and rates personally.</p>
+  </div>
+</section>
+
+<section class="section section--tight" data-listing>
+  <div class="container listing">
+    <form class="filters" data-filters aria-label="Filter villas">
+      <div class="filters__head"><h2 class="h4">Filters</h2><button class="rail__btn" type="button" data-filters-close aria-label="Close filters">{{ icon("close") }}</button></div>
+      <div class="filters__group">
+        <label class="label" for="f-dest">Destination</label>
+        <select class="select" id="f-dest" name="destination">
+          <option value="">All destinations</option>
+          {%- for d in destinations %}<option value="{{ d.slug }}">{{ d.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="filters__group">
+        <span class="label">Dates</span>
+        <div class="field-row">
+          <div class="field"><label class="visually-hidden" for="f-in">Check-in</label><input class="input" type="date" id="f-in" name="checkIn" aria-label="Check-in"></div>
+          <div class="field"><label class="visually-hidden" for="f-out">Check-out</label><input class="input" type="date" id="f-out" name="checkOut" aria-label="Check-out"></div>
+        </div>
+      </div>
+      <div class="filters__group">
+        <span class="label" id="f-guests-l">Guests</span>
+        <div class="counter" data-counter data-min="0" data-max="20" data-suffix="guest">
+          <span class="small muted">Minimum capacity</span>
+          <div class="counter__btns">
+            <button type="button" data-dec aria-label="Fewer guests">−</button>
+            <output aria-labelledby="f-guests-l" aria-live="polite">0</output>
+            <button type="button" data-inc aria-label="More guests">+</button>
+          </div>
+          <input type="hidden" name="guests" value="0">
+        </div>
+      </div>
+      <div class="filters__group">
+        <label class="label" for="f-beds">Bedrooms</label>
+        <select class="select" id="f-beds" name="bedrooms">
+          <option value="">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option>
+        </select>
+      </div>
+      <fieldset class="filters__group" style="border:0;padding:0;margin:0">
+        <legend class="label" style="margin-bottom:.75rem">Amenities</legend>
+        <div class="filters__chips">
+          {%- set featureLabels = [["privatePool","Private pool"],["pool","Any pool"],["petFriendly","Pet-friendly"],["nearBeach","Near the beach"],["wifi","Wi-Fi"],["chef","Chef on request"],["housekeeping","Housekeeping"],["powerBackup","Power backup"]] %}
+          {%- for f in featureLabels %}
+          <label class="chip chip--check"><input type="checkbox" name="features" value="{{ f[0] }}" class="visually-hidden"> {{ f[1] }} <span class="muted small">({{ villas | featureCount(f[0]) }})</span></label>
+          {%- endfor %}
+        </div>
+      </fieldset>
+      <label class="checkbox"><input type="checkbox" name="shortlist"> <span>Show my shortlist only {{ icon("heart", "inline-heart") }}</span></label>
+      <button class="btn btn--outline btn--sm" type="button" data-clear>Clear all filters</button>
+      <button class="btn btn--lg filters__apply" type="submit">Show villas</button>
+    </form>
+    <div class="scrim"></div>
+
+    <div>
+      <div class="results-bar">
+        <p class="results-bar__count" aria-live="polite"><strong data-count>{{ villas | length }}</strong> villas</p>
+        <div class="results-bar__tools">
+          <button class="btn btn--outline btn--sm filters-open" type="button" data-filters-open>{{ icon("filter") }} Filters</button>
+          <label class="visually-hidden" for="sort">Sort by</label>
+          <select class="select" id="sort" data-sort>
+            <option value="recommended">Recommended</option>
+            <option value="guests">Most guests</option>
+            <option value="bedrooms">Most bedrooms</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="active-search" data-active></div>
+      <div class="villa-grid" data-results>
+        {%- asyncEach v in villas %}{% include "partials/villa-card.njk" %}{% endeach %}
+      </div>
+      <div class="empty-state" data-empty hidden>
+        <h2 class="h3">No villas match all of those filters.</h2>
+        <p class="muted">Try removing a filter, or tell us what you need and we'll find the right home for you.</p>
+        <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn--outline" type="button" data-clear>Clear filters</button>
+          <a class="btn btn--whatsapp" href="{{ 'Hello Artios Stays, could you help me find a villa?' | waLink(site.whatsapp) }}" target="_blank" rel="noopener" data-track-context="empty_state">{{ icon("whatsapp") }} Ask our team</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+{
+  "_note": "Copied verbatim from the current live site. Source and rating verification pending (see AUDIT.md section 4). Ratings are not shown until verified.",
+  "guests": [
+    { "name": "Rahul", "from": "Pune, India", "quote": "We got a great deal and the place exactly matches the photos. Clean rooms, spacious, excellent vibes and a fresh environment around." },
+    { "name": "Gaurav", "from": "Indore, India", "quote": "Place is exactly the same as shown in the pictures. The caretaker is super helpful and tries to accommodate all requirements. Overall a pleasant stay." },
+    { "name": "Sanandiya", "from": "London, United Kingdom", "quote": "Great stay, friendly host and excellent communication with Shweta. The caretaker was a great help too. Highly recommend!" },
+    { "name": "Rishit", "from": "Mumbai, India", "quote": "Beautiful property with lovely local vibes and colours. Would definitely recommend for someone wanting to relax near the coast." },
+    { "name": "Sarveshmurthy", "from": "Hyderabad, India", "quote": "Had a great stay at the villa — well maintained, easy check-in. The team was amazing, always ready to help and constantly checked if we needed anything. Would love to visit again!" },
+    { "name": "Chaitanya", "from": "Bangalore, India", "quote": "The place was really good — having a private pool is amazing. The rooms are nice and cozy. Really enjoyed the stay overall." },
+    { "name": "Prajakta", "from": "Delhi, India", "quote": "Peaceful stay at a really great location. The villa was clean, well-appointed and the team was very responsive throughout." },
+    { "name": "Shubham", "from": "Delhi, India", "quote": "Great place! Exactly as described. The host was responsive and the property was immaculate. Truly a wonderful stay." }
+  ],
+  "owners": [
+    { "name": "Rohit", "from": "Owner", "quote": "I stopped answering guest calls the week we signed on. My villa hasn't sat empty since." },
+    { "name": "Cruz", "from": "Owner", "quote": "The monthly payout actually shows up when they say it will. That alone changed how I think about the property." }
+  ]
+}

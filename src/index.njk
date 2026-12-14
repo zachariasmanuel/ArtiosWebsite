@@ -1,0 +1,246 @@
+---
+layout: layouts/base.njk
+permalink: /index.html
+hero: true
+pageId: home
+description: "Personally managed boutique villas with private pools in Goa and Sri Lanka. Explore Vagator, Assagao, Weligama and Mirissa villas and book direct with Artios Stays."
+preloadImage: "/images/hero-poster.jpg"
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set heroSlides = [
+  { img: "hero-poster.jpg", caption: "Artios villa from above", href: "/villas.html" },
+  { img: "villas/rouz-villa-by-artios.jpg", caption: "Rouz Villa, Vagator", href: "/villas/rouz-villa-by-artios.html" },
+  { img: "villas/villa-lake-mountain-by-artios.jpg", caption: "Villa Lake Mountain, Weligama", href: "/villas/villa-lake-mountain-by-artios.html" },
+  { img: "villas/bloom-villa-by-artios.jpg", caption: "Bloom Villa, Assagao", href: "/villas/bloom-villa-by-artios.html" }
+] -%}
+
+<section class="hero on-dark" data-hero aria-label="Welcome">
+  <div class="hero__media">
+    {%- asyncEach s in heroSlides %}
+    <div class="hero__slide{% if loop.first %} is-active{% endif %}" data-caption="{{ s.caption }}" data-href="{{ s.href | url }}">
+      {% img s.img, "", "100vw", { loading: ("eager" if loop.first else "lazy"), fetchpriority: ("high" if loop.first else undefined) } %}
+    </div>
+    {%- endeach %}
+    <video class="hero__video hero__video--fwd" muted playsinline preload="none" poster="/images/hero-poster.jpg" aria-hidden="true" hidden><source src="/videos/hero-pool.mp4" type="video/mp4"></video>
+    <video class="hero__video hero__video--rev" muted playsinline preload="none" aria-hidden="true" hidden><source src="/videos/hero-pool-reverse.mp4" type="video/mp4"></video>
+  </div>
+  <div class="container hero__content">
+    <p class="eyebrow" data-hero-in style="--d: 100ms">Boutique villas · Goa &amp; Sri Lanka</p>
+    <h1 class="display hero__title">
+      <span class="line"><span style="--d: 200ms">Find your place</span></span>
+      <span class="line"><span style="--d: 320ms">in <em>paradise.</em></span></span>
+    </h1>
+    <p class="lead" data-hero-in style="--d: 560ms">Thoughtfully curated villas, unforgettable experiences and stays designed around you. Personally managed, booked direct.</p>
+    <div class="hero__actions" data-hero-in style="--d: 720ms">
+      <a class="btn btn--champagne btn--lg" href="{{ '/villas.html' | url }}">Explore villas {{ icon("arrow", "btn__arrow") }}</a>
+      <a class="btn btn--ghost-light btn--lg" href="#destinations">Discover destinations</a>
+    </div>
+  </div>
+  <div class="hero__dots" role="group" aria-label="Choose hero photo">
+    {%- for s in heroSlides %}<button type="button" aria-label="Show {{ s.caption }}" aria-current="{{ 'true' if loop.first else 'false' }}"></button>{% endfor %}
+  </div>
+</section>
+
+<div class="container search-dock" data-reveal="fade">
+  {% include "partials/search-form.njk" %}
+  <p class="search__hint">Enquiry-based booking: we confirm live availability and your best rate personally, usually within the hour.</p>
+</div>
+
+{#- ── Featured villas ── #}
+<section class="section" aria-labelledby="featured-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text" data-reveal>
+        <p class="eyebrow">Featured stays</p>
+        <h2 id="featured-title" class="h2">Homes we'd <em>book ourselves.</em></h2>
+        <p class="lead">Each villa is walked through in person before it goes live, and looked after long after the first booking lands.</p>
+      </div>
+      <a class="link-arrow" href="{{ '/villas.html' | url }}" data-reveal>View all {{ villas | length }} villas {{ icon("arrow", "btn__arrow") }}</a>
+    </div>
+    <div class="villa-grid">
+      {%- set featuredList = (villas | where("featured", true)) | concat(villas | where("featured", false)) %}
+      {%- asyncEach v in featuredList | limit(6) %}{% set eager = false %}{% include "partials/villa-card.njk" %}{% endeach %}
+    </div>
+  </div>
+</section>
+
+{#- ── Destinations ── #}
+<section class="section section--alt" id="destinations" aria-labelledby="dest-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text" data-reveal>
+        <p class="eyebrow">Explore destinations</p>
+        <h2 id="dest-title" class="h2">Two coastlines, <em>one way of hosting.</em></h2>
+      </div>
+    </div>
+    <div class="dest-grid">
+      {%- asyncEach d in destinations %}
+      {%- set dv = villas | where("destination", d.slug) %}
+      <a class="dest-card on-dark" href="{{ ('/destinations/' + d.slug + '/') | url }}" data-reveal style="--d: {{ loop.index0 * 120 }}ms">
+        {% img d.image, "", "(min-width: 768px) 50vw, 100vw" %}
+        <div class="dest-card__body">
+          <span class="dest-card__count">{{ dv | length }} villas</span>
+          <h3>{{ d.name }}</h3>
+          <p>{{ d.intro }}</p>
+          <div class="dest-card__areas">{% for a in d.areas %}<span>{{ a }}</span>{% endfor %}</div>
+          <span class="btn btn--ghost-light btn--sm">Explore {{ d.name }} {{ icon("arrow", "btn__arrow") }}</span>
+        </div>
+      </a>
+      {%- endeach %}
+    </div>
+  </div>
+</section>
+
+{#- ── Collections ── #}
+<section class="section" aria-labelledby="col-title">
+  <div class="container rail" data-rail>
+    <div class="section-head">
+      <div class="section-head__text" data-reveal>
+        <p class="eyebrow">Choose your collection</p>
+        <h2 id="col-title" class="h2">Stays for <em>every kind</em> of trip.</h2>
+      </div>
+      <div class="rail__controls">
+        <button class="rail__btn" type="button" data-rail-prev aria-label="Previous collections">{{ icon("chev-left") }}</button>
+        <button class="rail__btn" type="button" data-rail-next aria-label="Next collections">{{ icon("chev-right") }}</button>
+      </div>
+    </div>
+    <div class="rail__track">
+      {%- asyncEach c in villaCollections %}
+      <a class="collection-card on-dark" href="{{ ('/collections/' + c.slug + '/') | url }}" data-reveal style="--d: {{ loop.index0 * 90 }}ms">
+        {% img "villas/" + c.image, "", "(min-width: 768px) 30vw, 78vw", { widths: [480, 800] } %}
+        <div class="collection-card__body">
+          <h3>{{ c.name }}</h3>
+          <p>{{ c.blurb }}</p>
+          <span class="collection-card__count">{{ c.villas | length }} villas</span>
+        </div>
+      </a>
+      {%- endeach %}
+    </div>
+  </div>
+</section>
+
+{#- ── The Artios experience ── #}
+<section class="section section--alt" aria-labelledby="exp-title">
+  <div class="container experience">
+    <div class="experience__media" data-reveal>
+      <div>{% img "villas/casa-de-rouz-by-artios-2.jpg", "Poolside at Casa de Rouz by Artios, Vagator", "(min-width: 900px) 40vw, 90vw" %}</div>
+      <div>{% img "villas/oruwa-by-artios-2.jpg", "Garden at Oruwa by Artios, Mirissa", "(min-width: 900px) 25vw, 60vw", { widths: [480, 800] } %}</div>
+    </div>
+    <div>
+      <p class="eyebrow" data-reveal>The Artios experience</p>
+      <h2 id="exp-title" class="h2" data-reveal>Villas that feel <em>lived in,</em> not checked in.</h2>
+      <p class="lead" data-reveal>Artios began with one villa and a founder who refused to let it become just another listing. That's still how every home is run.</p>
+      <div class="pillars">
+        {%- set pillars = [
+          ["Curated, never just listed", "Every home is walked through in person before it goes live."],
+          ["Personal hospitality", "A real team answers, from first message to checkout."],
+          ["Local experiences", "Chefs, scooters, taxis and BBQ setups arranged on request."],
+          ["On-ground support", "Caretakers and local teams who know each villa by name."],
+          ["Honest listings", "Real photos and clear house rules. What you see is what you get."],
+          ["Cared-for homes", "Housekeeping, upkeep and checks between every stay."]
+        ] %}
+        {%- for p in pillars %}
+        <div class="pillar" data-reveal style="--d: {{ (loop.index0 % 2) * 90 }}ms">
+          <span class="pillar__num">0{{ loop.index }}</span>
+          <h3>{{ p[0] }}</h3>
+          <p>{{ p[1] }}</p>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ── Why Artios (figures from the current site and the villa data) ── #}
+<section class="section section--forest on-dark" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text" data-reveal>
+        <p class="eyebrow">Why choose Artios</p>
+        <h2 id="why-title" class="h2">Small enough to care. <em>Set up to deliver.</em></h2>
+      </div>
+      <a class="btn btn--champagne" href="{{ '/about.html' | url }}" data-reveal>Our story {{ icon("arrow", "btn__arrow") }}</a>
+    </div>
+    <div class="why">
+      <div class="why__item" data-reveal><div class="why__num">{{ villas | length }}</div><p class="why__label">Handpicked villas, each personally managed</p></div>
+      <div class="why__item" data-reveal style="--d: 90ms"><div class="why__num">2</div><p class="why__label">Countries: Goa, India and Sri Lanka</p></div>
+      <div class="why__item" data-reveal style="--d: 180ms"><div class="why__num">8</div><p class="why__label">Neighbourhoods, from Vagator to Weligama</p></div>
+      <div class="why__item" data-reveal style="--d: 270ms"><div class="why__num">4</div><p class="why__label">Years running in hospitality</p></div>
+    </div>
+  </div>
+</section>
+
+{#- ── Testimonials (verbatim from the current site; no star ratings until verified) ── #}
+<section class="section" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <div class="section-head__text" data-reveal>
+        <p class="eyebrow eyebrow--center">Guest stories</p>
+        <h2 id="reviews-title" class="h2">In their own words.</h2>
+      </div>
+    </div>
+    <div class="quote-slider" data-quotes data-reveal>
+      <div class="quote-slider__viewport">
+        <div class="quote-slider__track">
+          {%- for t in testimonials.guests %}
+          <figure class="quote">
+            <blockquote>{{ t.quote }}</blockquote>
+            <figcaption><strong>{{ t.name }}</strong> · {{ t.from }}</figcaption>
+          </figure>
+          {%- endfor %}
+        </div>
+      </div>
+      <div class="quote-slider__controls">
+        <button class="rail__btn" type="button" data-q-prev aria-label="Previous review">{{ icon("chev-left") }}</button>
+        <div class="quote-slider__dots"></div>
+        <button class="rail__btn" type="button" data-q-next aria-label="Next review">{{ icon("chev-right") }}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ── Owner partnership ── #}
+<section class="section section--tight" aria-labelledby="owner-title">
+  <div class="container">
+    <div class="owner-band on-dark" data-reveal>
+      <div class="owner-band__media">{% img "partner-hero.jpg", "Illuminated entrance of an Artios-managed villa at night", "(min-width: 900px) 55vw, 100vw" %}</div>
+      <div class="owner-band__body">
+        <p class="eyebrow">For villa owners</p>
+        <h2 id="owner-title" class="h2">Your property. Our expertise. <em>Exceptional stays.</em></h2>
+        <ul>
+          <li>{{ icon("check") }} Pricing, listings and distribution handled for you</li>
+          <li>{{ icon("check") }} Guest communication, check-in and on-ground support</li>
+          <li>{{ icon("check") }} Housekeeping, maintenance and quality checks</li>
+          <li>{{ icon("check") }} Monthly payouts with transparent reporting</li>
+        </ul>
+        <div><a class="btn btn--champagne btn--lg" href="{{ '/partner-with-us.html' | url }}">Partner with Artios {{ icon("arrow", "btn__arrow") }}</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ── Plan your trip (destination guides; journal articles to follow) ── #}
+<section class="section section--alt" aria-labelledby="plan-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text" data-reveal>
+        <p class="eyebrow">Travel inspiration</p>
+        <h2 id="plan-title" class="h2">Plan your <em>next escape.</em></h2>
+      </div>
+    </div>
+    <div class="journal-grid">
+      {%- set guides = [
+        { tag: "Goa guide", title: "Vagator, Anjuna & Assagao: where North Goa slows down", img: "villas/villa-casa-by-artios-3.jpg", url: "/destinations/goa/" },
+        { tag: "Sri Lanka guide", title: "Weligama and Mirissa: surf mornings, sundowner evenings", img: "villas/villa-lake-mountain-by-artios-2.jpg", url: "/destinations/sri-lanka/" },
+        { tag: "Group stays", title: "Big-group villas for celebrations, reunions and family trips", img: "villas/rouz-villa-by-artios-3.jpg", url: "/collections/group-villas/" }
+      ] %}
+      {%- asyncEach g in guides %}
+      <a class="journal-card" href="{{ g.url | url }}" style="text-decoration:none; --d: {{ loop.index0 * 100 }}ms" data-reveal>
+        <div class="journal-card__media">{% img g.img, "", "(min-width: 900px) 33vw, 100vw", { widths: [480, 800] } %}</div>
+        <span class="tag">{{ g.tag }}</span>
+        <h3>{{ g.title }}</h3>
+      </a>
+      {%- endeach %}
+    </div>
+  </div>
+</section>

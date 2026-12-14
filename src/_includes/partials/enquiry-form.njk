@@ -1,0 +1,68 @@
+{#- Booking enquiry form. Expects formVilla (villa object) or none for general enquiries. -#}
+<form class="enquiry-form" data-enquiry-form data-form-type="booking" novalidate
+  {% if formVilla %}data-villa="{{ formVilla.name }}" data-villa-slug="{{ formVilla.slug }}" data-max-guests="{{ formVilla.guestsMax }}"{% endif %}>
+  <div class="field-row">
+    <div class="field">
+      <label for="eq-in">Check-in</label>
+      <input class="input" type="date" id="eq-in" name="checkIn" required data-checkin>
+      <span class="field__error" id="eq-in-err"></span>
+    </div>
+    <div class="field">
+      <label for="eq-out">Check-out</label>
+      <input class="input" type="date" id="eq-out" name="checkOut" required data-checkout>
+      <span class="field__error" id="eq-out-err"></span>
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field">
+      <span class="label" id="eq-adults-l">Adults</span>
+      <div class="counter" data-counter data-min="1" data-max="{{ formVilla.guestsMax if formVilla else 20 }}">
+        <span class="small muted">Age 13+</span>
+        <div class="counter__btns">
+          <button type="button" data-dec aria-label="Fewer adults">−</button>
+          <output aria-labelledby="eq-adults-l" aria-live="polite">2</output>
+          <button type="button" data-inc aria-label="More adults">+</button>
+        </div>
+        <input type="hidden" name="adults" value="2">
+      </div>
+    </div>
+    <div class="field">
+      <span class="label" id="eq-kids-l">Children</span>
+      <div class="counter" data-counter data-min="0" data-max="10">
+        <span class="small muted">Age 0–12</span>
+        <div class="counter__btns">
+          <button type="button" data-dec aria-label="Fewer children">−</button>
+          <output aria-labelledby="eq-kids-l" aria-live="polite">0</output>
+          <button type="button" data-inc aria-label="More children">+</button>
+        </div>
+        <input type="hidden" name="children" value="0">
+      </div>
+    </div>
+  </div>
+  <p class="field__error" data-capacity-warning></p>
+  <div class="field">
+    <label for="eq-name">Your name</label>
+    <input class="input" id="eq-name" name="name" autocomplete="name" required maxlength="80">
+    <span class="field__error" id="eq-name-err"></span>
+  </div>
+  <div class="field">
+    <label for="eq-phone">Phone / WhatsApp</label>
+    <input class="input" id="eq-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+91 98xxx xxxxx" maxlength="20">
+    <span class="field__error" id="eq-phone-err"></span>
+  </div>
+  <div class="field">
+    <label for="eq-email">Email</label>
+    <input class="input" id="eq-email" name="email" type="email" autocomplete="email" required maxlength="120">
+    <span class="field__error" id="eq-email-err"></span>
+  </div>
+  <div class="field">
+    <label for="eq-notes">Special requests <span class="muted">(optional)</span></label>
+    <textarea class="textarea" id="eq-notes" name="notes" rows="3" maxlength="1000" placeholder="Celebrations, pets, chef, airport transfer…"></textarea>
+  </div>
+  <div class="hp" aria-hidden="true"><label>Leave empty<input name="company" tabindex="-1" autocomplete="off"></label></div>
+  <label class="checkbox"><input type="checkbox" name="consent" required> <span>I agree that Artios Stays may contact me about this enquiry. See our <a href="{{ '/privacy-policy/' | url }}">privacy policy</a>.</span></label>
+  <span class="field__error" data-consent-err></span>
+  <button class="btn btn--lg btn--block" type="submit">Request availability {{ icon("arrow", "btn__arrow") }}</button>
+  <p class="small muted enquiry-form__note">This is an availability request, not a confirmed booking. Nothing is charged.</p>
+  <div class="form-status" role="status" aria-live="polite" data-status></div>
+</form>

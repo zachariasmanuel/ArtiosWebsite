@@ -1,0 +1,35 @@
+<header class="site-header" id="siteHeader">
+  <div class="container site-header__inner">
+    <a href="{{ '/' | url }}" class="site-logo" aria-label="{{ site.name }}, home">
+      <img src="/images/logo-black.png" alt="" class="logo--dark" width="132" height="62">
+      <img src="/images/logo-white.png" alt="" class="logo--light" width="132" height="62">
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="primary-nav" id="primaryNav" aria-label="Main">
+      <ul class="primary-nav__list">
+        {%- for item in site.nav %}
+        {%- set active = (page.url == item.url) or (item.url != '/' and page.url.startsWith(item.url | replace('.html', ''))) %}
+        <li class="primary-nav__item">
+          <a class="primary-nav__link" href="{{ item.url | url }}"{% if active %} aria-current="page"{% endif %}>
+            {{ item.label }}{% if item.children %} {{ icon("chev-down", "primary-nav__chev") }}{% endif %}
+          </a>
+          {%- if item.children %}
+          <ul class="dropdown">
+            {%- for c in item.children %}
+            <li><a href="{{ c.url | url }}">{{ c.label }} <span>{{ villas | where("destination", c.url | replace('/destinations/','') | replace('/','')) | length }} villas</span></a></li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+      <div class="primary-nav__mobile-cta">
+        <a class="btn btn--lg" href="{{ '/villas.html' | url }}">Book Your Stay</a>
+        <a class="btn btn--whatsapp btn--lg" href="{{ 'Hello Artios Stays, I would like help planning a stay.' | waLink(site.whatsapp) }}" target="_blank" rel="noopener" data-track="whatsapp_click" data-track-context="menu">{{ icon("whatsapp") }} WhatsApp us</a>
+      </div>
+    </nav>
+    <a class="btn btn--sm site-header__cta" href="{{ '/villas.html' | url }}">Book Your Stay</a>
+  </div>
+</header>

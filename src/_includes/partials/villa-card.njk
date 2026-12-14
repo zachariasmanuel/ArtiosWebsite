@@ -1,0 +1,36 @@
+{#- expects: v (villa), headingLevel (default 3), eager (bool) -#}
+{%- set hl = headingLevel or 3 -%}
+{%- set href = ('/villas/' + v.slug + '.html') | url -%}
+<article class="villa-card" data-reveal style="--d: {{ (loop.index0 % 3) * 90 if loop else 0 }}ms"
+  data-villa="{{ v.slug }}" data-destination="{{ v.destination }}" data-guests="{{ v.guestsMax }}" data-bedrooms="{{ v.bedrooms }}"
+  data-features="{% for k, val in v.features %}{% if val %}{{ k }} {% endif %}{% endfor %}" data-name="{{ v.name }}" data-area="{{ v.area }}">
+  <div class="villa-card__media" data-card-carousel>
+    <div class="villa-card__slides" tabindex="-1">
+      {%- asyncEach im in v.images | limit(4) %}
+      {% img "villas/" + im, v.name + " in " + v.area + ", photo " + loop.index, "(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw", { loading: ("eager" if (eager and loop.first) else "lazy"), widths: [480, 800, 1200] } %}
+      {%- endeach %}
+    </div>
+    <button class="villa-card__nav villa-card__nav--prev" type="button" aria-label="Previous photo of {{ v.name }}">{{ icon("chev-left") }}</button>
+    <button class="villa-card__nav villa-card__nav--next" type="button" aria-label="Next photo of {{ v.name }}">{{ icon("chev-right") }}</button>
+    <div class="villa-card__dots" aria-hidden="true">{% for im in v.images | limit(4) %}<span{% if loop.first %} class="is-active"{% endif %}></span>{% endfor %}</div>
+    {%- if v.features.privatePool %}<span class="villa-card__badge">Private pool</span>{% endif %}
+    <button class="fav-btn" type="button" aria-pressed="false" data-fav="{{ v.slug }}" aria-label="Save {{ v.name }} to shortlist">{{ icon("heart") }}</button>
+  </div>
+  <div class="villa-card__body">
+    <p class="villa-card__loc">{{ v.area }}, {{ v.destinationName }}</p>
+    <h{{ hl }} class="villa-card__name"><a href="{{ href }}">{{ v.name }}</a></h{{ hl }}>
+    <ul class="villa-card__specs" aria-label="Key facts">
+      <li>{{ icon("bed") }} {{ v.bedrooms }} {{ "bedroom" if v.bedrooms == 1 else "bedrooms" }}</li>
+      <li>{{ icon("bath") }} {{ v.bathrooms }} {{ "bath" if v.bathrooms == 1 else "baths" }}</li>
+      <li>{{ icon("guests") }} Up to {{ v.guestsMax }} guests</li>
+    </ul>
+    <div class="villa-card__tags">
+      {%- for h in v.highlights | limit(3) %}<span class="tag">{{ h }}</span>{% endfor %}
+    </div>
+    <div class="villa-card__foot">
+      <span class="villa-card__price">{% if v.price %}From <strong>{{ v.price }}</strong>{% else %}Rates on request{% endif %}</span>
+      <a class="btn btn--sm btn--whatsapp villa-card__wa" href="{{ ('Hello Artios Stays, I am interested in booking ' + v.name + '. Please share availability and pricing.') | waLink(site.whatsapp) }}"
+         target="_blank" rel="noopener" data-track="whatsapp_click" data-track-context="card" data-villa-name="{{ v.name }}" aria-label="Enquire about {{ v.name }} on WhatsApp">{{ icon("whatsapp") }} Enquire</a>
+    </div>
+  </div>
+</article>

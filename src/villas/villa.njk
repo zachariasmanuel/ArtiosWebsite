@@ -1,0 +1,209 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: villas
+  size: 1
+  alias: v
+permalink: "villas/{{ v.slug }}.html"
+bodyClass: "page-villa has-sticky-bar"
+eleventyComputed:
+  title: "{{ v.name }}, {{ v.bedrooms }}BR Villa in {{ v.area }}, {{ v.destinationName }}"
+  description: "{{ v.metaDescription | truncate(158) }}"
+  ogImage: "villas/{{ v.images[0] }}"
+  waMessage: "Hello Artios Stays, I am interested in booking {{ v.name }}. Please share availability and pricing."
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set dest = destinations | where("slug", v.destination) | first -%}
+{%- set url = site.url + "/villas/" + v.slug + ".html" -%}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": site.url + "/" },
+        { "@type": "ListItem", "position": 2, "name": "Villas", "item": site.url + "/villas.html" },
+        { "@type": "ListItem", "position": 3, "name": dest.name, "item": site.url + "/destinations/" + dest.slug + "/" },
+        { "@type": "ListItem", "position": 4, "name": v.name, "item": url }
+      ]
+    },
+    {
+      "@type": "VacationRental",
+      "@id": url + "#rental",
+      "name": v.name,
+      "identifier": v.slug,
+      "url": url,
+      "description": v.description,
+      "brand": { "@type": "Brand", "name": site.name },
+      "image": v.images | limit(8) | jsonImages(site.url),
+      "address": { "@type": "PostalAddress", "addressLocality": v.area, "addressRegion": (dest.name if dest.slug == "goa" else ""), "addressCountry": ("IN" if dest.slug == "goa" else "LK") },
+      "containsPlace": {
+        "@type": "Accommodation",
+        "additionalType": "EntirePlace",
+        "numberOfBedrooms": v.bedrooms,
+        "numberOfBathroomsTotal": v.bathrooms,
+        "occupancy": { "@type": "QuantitativeValue", "maxValue": v.guestsMax },
+        "amenityFeature": v.amenities | jsonAmenities
+      },
+      "checkinTime": "14:00",
+      "checkoutTime": "11:00",
+      "petsAllowed": v.features.petFriendly
+    }
+  ]
+} | dump | safe }}</script>
+
+<div class="villa-top container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="{{ '/' | url }}">Home</a></li>
+      <li><a href="{{ '/villas.html' | url }}">Villas</a></li>
+      <li><a href="{{ ('/destinations/' + dest.slug + '/') | url }}">{{ dest.name }}</a></li>
+      <li><span aria-current="page">{{ v.name }}</span></li>
+    </ol>
+  </nav>
+  <div class="villa-head">
+    <div>
+      <p class="eyebrow">{{ icon("pin", "eyebrow__icon") }} {{ v.area }}, {{ v.destinationName }}</p>
+      <h1 class="h1 villa-head__title">{{ v.name }}</h1>
+      <p class="villa-head__tagline">{{ v.tagline }}</p>
+    </div>
+    <div class="villa-head__actions">
+      <button class="btn btn--outline btn--sm" type="button" data-share data-share-title="{{ v.name }}" data-share-url="{{ url }}">Share</button>
+      <button class="btn btn--outline btn--sm fav-inline" type="button" aria-pressed="false" data-fav="{{ v.slug }}">{{ icon("heart") }} <span>Save</span></button>
+    </div>
+  </div>
+</div>
+
+{#- ── Gallery: mosaic on desktop, swipe carousel on mobile ── #}
+<section class="gallery container" aria-label="Photo gallery" data-gallery data-villa-name="{{ v.name }}">
+  <div class="gallery__mosaic">
+    {%- asyncEach im in v.images | limit(5) %}
+    <button class="gallery__tile{% if loop.first %} gallery__tile--main{% endif %}" type="button" data-open="{{ loop.index0 }}" aria-label="Open photo {{ loop.index }} of {{ v.images | length }}">
+      {% img "villas/" + im, v.name + ", " + v.area + ", photo " + loop.index, ("(min-width: 900px) 50vw, 100vw" if loop.first else "(min-width: 900px) 25vw, 50vw"), { loading: ("eager" if loop.first else "lazy"), fetchpriority: ("high" if loop.first else undefined) } %}
+    </button>
+    {%- endeach %}
+    <button class="btn btn--sm gallery__all" type="button" data-open="0">{{ icon("grid") }} View all {{ v.images | length }} photos</button>
+  </div>
+  <div class="gallery__strip" data-strip>
+    <div class="gallery__track" data-track>
+      {%- asyncEach im in v.images %}
+      <button class="gallery__slide" type="button" data-open="{{ loop.index0 }}" aria-label="Open photo {{ loop.index }} of {{ v.images | length }}">
+        {% img "villas/" + im, v.name + ", photo " + loop.index, "100vw", { loading: ("eager" if loop.first else "lazy"), widths: [480, 800, 1200] } %}
+      </button>
+      {%- endeach %}
+    </div>
+    <span class="gallery__count" data-count>1 / {{ v.images | length }}</span>
+  </div>
+  <template data-lightbox-sources>
+    {%- asyncEach im in v.images %}<img data-src="{% imgUrl 'villas/' + im, 1600 %}" alt="{{ v.name }}, photo {{ loop.index }} of {{ v.images | length }}">{% endeach %}
+  </template>
+</section>
+
+<div class="container villa-layout">
+  <div class="villa-main">
+    <ul class="villa-facts" aria-label="Key facts">
+      <li>{{ icon("bed") }}<span><strong>{{ v.bedrooms }}</strong> Bedrooms</span></li>
+      <li>{{ icon("bath") }}<span><strong>{{ v.bathrooms }}</strong> Bathrooms</span></li>
+      <li>{{ icon("guests") }}<span><strong>{{ v.guestsLabel | replace(' Guests','') | replace('Up to ','') }}</strong> Guests</span></li>
+      <li>{{ icon("pin") }}<span><strong>{{ v.area }}</strong> {{ v.destinationName }}</span></li>
+    </ul>
+
+    <section class="villa-section" aria-labelledby="overview">
+      <h2 id="overview" class="h3">Overview</h2>
+      <p class="villa-lede">{{ v.description }}</p>
+      <div class="villa-card__tags">{% for h in v.highlights %}<span class="tag">{{ h }}</span>{% endfor %}</div>
+    </section>
+
+    {%- if v.about | length %}
+    <section class="villa-section" aria-labelledby="highlights">
+      <h2 id="highlights" class="h3">What makes it special</h2>
+      <div class="feature-list">
+        {%- for a in v.about %}
+        <div class="feature-list__item" data-reveal style="--d: {{ (loop.index0 % 2) * 80 }}ms">
+          <h3 class="feature-list__title">{{ a.title }}</h3>
+          <p>{{ a.text }}</p>
+        </div>
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endif %}
+
+    <section class="villa-section" aria-labelledby="amenities">
+      <h2 id="amenities" class="h3">Amenities</h2>
+      <ul class="amenity-grid{% if v.amenities | length > 12 %} is-collapsed{% endif %}" id="amenityList">
+        {%- for a in v.amenities %}<li>{{ icon("check") }}<span>{{ a | safe }}</span></li>{% endfor %}
+      </ul>
+      {%- if v.amenities | length > 12 %}
+      <button class="btn btn--outline btn--sm amenity-toggle" type="button" aria-expanded="false" aria-controls="amenityList" data-more="Show all {{ v.amenities | length }} amenities" data-less="Show fewer">Show all {{ v.amenities | length }} amenities</button>
+      {%- endif %}
+    </section>
+
+    {%- if v.houseRules | length or v.cancellationPolicy | length or v.thingsToKnow | length %}
+    <section class="villa-section" aria-labelledby="policies">
+      <h2 id="policies" class="h3">Good to know</h2>
+      <div class="accordion">
+        {%- if v.houseRules | length %}
+        <details open><summary>House rules &amp; check-in</summary><ul class="bullets">{% for r in v.houseRules %}<li>{{ r | safe }}</li>{% endfor %}</ul></details>
+        {%- endif %}
+        {%- if v.cancellationPolicy | length %}
+        <details><summary>Cancellation policy</summary><ul class="bullets">{% for r in v.cancellationPolicy %}<li>{{ r | safe }}</li>{% endfor %}</ul></details>
+        {%- endif %}
+        {%- if v.thingsToKnow | length %}
+        <details><summary>Things to know before your stay</summary><ul class="bullets">{% for r in v.thingsToKnow %}<li>{{ r | safe }}</li>{% endfor %}</ul></details>
+        {%- endif %}
+      </div>
+    </section>
+    {%- endif %}
+
+    <section class="villa-section" aria-labelledby="location">
+      <h2 id="location" class="h3">Location</h2>
+      <p class="muted">{{ v.name }} is in {{ v.area }}, {{ v.destinationName }}. The exact address is shared once your booking is confirmed.</p>
+      <div class="map-embed" data-map="{{ v.area }}, {{ dest.country }}">
+        <button class="btn btn--outline" type="button" data-map-load>{{ icon("pin") }} Show {{ v.area }} on Google Maps</button>
+        <p class="small muted">Loads a map from Google.</p>
+      </div>
+    </section>
+
+    <section class="villa-section" aria-labelledby="faq">
+      <h2 id="faq" class="h3">Frequently asked</h2>
+      <div class="accordion">
+        <details><summary>How many guests can stay at {{ v.name }}?</summary><p>{{ v.name }} has {{ v.bedrooms }} bedrooms and {{ v.bathrooms }} bathrooms, and sleeps {{ v.guestsLabel | lower }}.</p></details>
+        <details><summary>How do I check availability and rates?</summary><p>Send an availability request using the form on this page or message us on WhatsApp. A member of our team will confirm availability and share a quote. Your stay is confirmed only once we confirm it in writing and the payment is received.</p></details>
+        {%- if v.houseRules | length %}
+        <details><summary>What are the check-in and check-out times?</summary><p>Check-in is after 2 PM and check-out is before 11 AM. Ask us about early check-in or late check-out, subject to availability.</p></details>
+        {%- endif %}
+        <details><summary>Are pets allowed?</summary><p>{% if v.features.petFriendly %}Yes, {{ v.name }} is pet-friendly. Please tell us about your pet when you enquire.{% else %}This villa is not listed as pet-friendly. Message us and we'll suggest a pet-friendly alternative.{% endif %}</p></details>
+      </div>
+    </section>
+  </div>
+
+  {#- ── Enquiry panel ── #}
+  <aside class="villa-aside" aria-labelledby="enquire-title">
+    <div class="enquiry-card" id="enquire">
+      <p class="enquiry-card__price">{% if v.price %}From <strong>{{ v.price }}</strong> / night{% else %}<strong>Rates on request</strong>{% endif %}</p>
+      <h2 id="enquire-title" class="h4">Check availability</h2>
+      <p class="small muted">Tell us your dates and we'll confirm availability and a quote, usually within the hour.</p>
+      {% set formVilla = v %}{% include "partials/enquiry-form.njk" %}
+    </div>
+  </aside>
+</div>
+
+<section class="section section--alt" aria-labelledby="similar">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">You may also like</p>
+        <h2 id="similar" class="h2">Similar villas</h2>
+      </div>
+      <a class="link-arrow" href="{{ '/villas.html' | url }}">View all villas {{ icon("arrow", "btn__arrow") }}</a>
+    </div>
+    <div class="villa-grid">
+      {%- asyncEach s in villas | similar(v, 3) %}{% set v = s %}{% include "partials/villa-card.njk" %}{% endeach %}
+    </div>
+  </div>
+</section>
+
+<div class="sticky-bar" data-sticky-bar>
+  <div><strong>{{ v.name | replace(' by Artios','') }}</strong><span>Rates on request</span></div>
+  <a class="btn" href="#enquire" data-scroll-enquire>Check availability</a>
+</div>

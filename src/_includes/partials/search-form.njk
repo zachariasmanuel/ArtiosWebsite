@@ -1,0 +1,27 @@
+<form class="search" data-search action="{{ '/villas.html' | url }}" role="search" aria-label="Find a villa">
+  <div class="search__field search__field--dest">
+    <label for="s-dest">Destination</label>
+    <select id="s-dest" name="destination">
+      <option value="">All destinations</option>
+      {%- for d in destinations %}<option value="{{ d.slug }}">{{ d.name }} ({{ villas | where("destination", d.slug) | length }} villas)</option>{% endfor %}
+    </select>
+  </div>
+  <div class="search__field">
+    <label for="s-in">Check-in</label>
+    <input type="date" id="s-in" name="checkIn">
+  </div>
+  <div class="search__field">
+    <label for="s-out">Check-out</label>
+    <input type="date" id="s-out" name="checkOut">
+  </div>
+  <div class="search__field">
+    <span class="label" id="s-guests-l">Guests</span>
+    <div class="search__guests" data-counter data-min="1" data-max="20" data-suffix="guest">
+      <button type="button" data-dec aria-label="Fewer guests">−</button>
+      <output aria-labelledby="s-guests-l" aria-live="polite">2 guests</output>
+      <button type="button" data-inc aria-label="More guests">+</button>
+      <input type="hidden" name="guests" value="2">
+    </div>
+  </div>
+  <button class="btn btn--lg search__submit" type="submit">{{ icon("search") }} Find my stay</button>
+</form>

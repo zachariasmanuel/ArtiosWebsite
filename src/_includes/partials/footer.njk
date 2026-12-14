@@ -1,0 +1,57 @@
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/images/logo-white.png" alt="{{ site.name }}" width="150" height="71" loading="lazy">
+        <p class="footer-tagline">{{ site.tagline }}</p>
+        <p>Personally managed boutique villas in Goa and Sri Lanka. Book direct with a team that actually picks up the phone.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="{{ '/villas.html' | url }}">All villas</a></li>
+          <li><a href="{{ '/destinations/goa/' | url }}">Villas in Goa</a></li>
+          <li><a href="{{ '/destinations/sri-lanka/' | url }}">Villas in Sri Lanka</a></li>
+          <li><a href="{{ '/collections/' | url }}">Collections</a></li>
+          <li><a href="{{ '/about.html' | url }}">About Artios</a></li>
+          <li><a href="{{ '/partner-with-us.html' | url }}">Partner with us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Our villas</h2>
+        <ul>
+          {%- for v in villas %}
+          <li><a href="{{ ('/villas/' + v.slug + '.html') | url }}">{{ v.name | replace(' by Artios', '') }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="{{ '/contact.html' | url }}">Contact</a></li>
+          <li><a href="{{ '/faqs/' | url }}">FAQs</a></li>
+          <li><a href="{{ '/cancellation-policy/' | url }}">Cancellation policy</a></li>
+          <li><a href="{{ '/privacy-policy/' | url }}">Privacy policy</a></li>
+          <li><a href="{{ '/terms-and-conditions/' | url }}">Terms &amp; conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h2>Talk to us</h2>
+        <ul>
+          <li><a href="{{ 'Hello Artios Stays, I have a question.' | waLink(site.whatsapp) }}" target="_blank" rel="noopener" data-track="whatsapp_click" data-track-context="footer">{{ icon("whatsapp") }} {{ site.whatsappDisplay }}</a></li>
+          <li><a href="tel:{{ site.phone }}" data-track="phone_click">{{ icon("phone") }} Call us</a></li>
+          <li><a href="mailto:{{ site.email }}">{{ icon("mail") }} {{ site.email }}</a></li>
+          <li><a href="{{ site.instagram }}" target="_blank" rel="noopener">{{ icon("instagram") }} {{ site.instagramHandle }}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© {{ env.buildTime | truncate(4, true, '') }} {{ site.name }}. All rights reserved.</p>
+      <ul>
+        <li><a href="{{ '/privacy-policy/' | url }}">Privacy</a></li>
+        <li><a href="{{ '/terms-and-conditions/' | url }}">Terms</a></li>
+        <li><a href="{{ '/cancellation-policy/' | url }}">Cancellation</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
