@@ -1,5 +1,7 @@
 # Deployment, cutover and rollback
 
+> **Deploy workflow file:** it lives at `docs/deploy-workflow.yml` because the GitHub login used to push couldn't create workflow files. To activate it, copy it to `.github/workflows/deploy.yml` (GitHub web: Add file → Create new file, paste it), or push it with a login that has the `workflow` scope.
+
 Nothing in this document has been done yet. Every step marked **(approval)** needs the owner's explicit go-ahead.
 
 ## Today
