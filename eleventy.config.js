@@ -18,7 +18,7 @@ async function imageHtml(src, alt, sizes = "100vw", opts = {}) {
     formats: ["avif", "webp", "jpeg"],
     outputDir: "_site/img/",
     urlPath: "/img/",
-    sharpAvifOptions: { quality: 55 },
+    sharpAvifOptions: { quality: 45 },
     sharpWebpOptions: { quality: 72 },
     sharpJpegOptions: { quality: 76, progressive: true },
     filenameFormat: (id, s, width, format) => `${path.basename(s, path.extname(s))}-${width}.${format}`,

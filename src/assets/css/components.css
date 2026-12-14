@@ -22,7 +22,7 @@
 .btn--ghost-light { --btn-bg: rgba(255,255,255,.08); --btn-fg: #fff; --btn-bd: rgba(255,255,255,.55); backdrop-filter: blur(2px); }
 .btn--ghost-light:hover { --btn-bg: #fff; --btn-fg: var(--c-charcoal); --btn-bd: #fff; }
 .btn--whatsapp { --btn-bg: var(--c-whatsapp-700); --btn-fg: #fff; --btn-bd: var(--c-whatsapp-700); }
-.btn--whatsapp:hover { --btn-bg: #0E7A3F; --btn-bd: #0E7A3F; }
+.btn--whatsapp:hover { --btn-bg: #0A5F34; --btn-bd: #0A5F34; }
 .btn--sm { min-height: 40px; padding: .55rem 1.1rem; font-size: var(--fs-xs); }
 .btn--lg { min-height: 56px; padding: 1rem 2rem; font-size: var(--fs-base); }
 .btn--block { width: 100%; }
@@ -137,7 +137,7 @@
 .page-hero--plain .lead { color: var(--fg-muted); }
 
 /* ═══════════ Breadcrumb ═══════════ */
-.breadcrumb ol { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0; font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--c-ink-3); }
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0; font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--c-ink-2); }
 .breadcrumb li + li::before { content: "/"; margin-right: .4rem; opacity: .6; }
 .breadcrumb a { text-decoration: none; }
 .breadcrumb a:hover { color: var(--c-forest); text-decoration: underline; }

@@ -16,10 +16,10 @@
   --c-ink-2:      #4A4D48;   /* secondary text, 8.3:1 on ivory */
   --c-ink-3:      #6B6E68;   /* tertiary text, 5.0:1 on ivory */
   --c-champagne:  #C7A779;
-  --c-champagne-700: #8C6C3F; /* champagne text on light bg, 4.6:1 */
+  --c-champagne-700: #765830; /* champagne text on light bg: 5.9:1 on ivory, 5.5:1 on alt */
   --c-white:      #FFFFFF;
   --c-whatsapp:   #25D366;
-  --c-whatsapp-700: #128C4A;
+  --c-whatsapp-700: #0D7340;
   --c-error:      #A3362B;
   --c-success:    #2E6B4F;
 

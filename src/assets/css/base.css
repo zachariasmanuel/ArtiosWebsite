@@ -38,7 +38,7 @@ em { font-style: italic; }
 .section--tight { padding-block: calc(var(--section-y) * .6); }
 .section--alt { background: var(--bg-alt); }
 .section--forest { background: var(--c-forest); color: var(--c-ivory); }
-.section--forest .eyebrow { color: var(--c-champagne); }
+.section--forest .eyebrow { color: #DCC59F; }
 .stack > * + * { margin-top: var(--stack, 1rem); }
 
 /* ── Type helpers ── */

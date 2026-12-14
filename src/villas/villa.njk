@@ -4,6 +4,7 @@ pagination:
   data: villas
   size: 1
   alias: v
+  addAllPagesToCollections: true
 permalink: "villas/{{ v.slug }}.html"
 bodyClass: "page-villa has-sticky-bar"
 eleventyComputed:
@@ -184,6 +185,10 @@ eleventyComputed:
       <h2 id="enquire-title" class="h4">Check availability</h2>
       <p class="small muted">Tell us your dates and we'll confirm availability and a quote, usually within the hour.</p>
       {% set formVilla = v %}{% include "partials/enquiry-form.njk" %}
+      {%- set ota = [["airbnb", "Airbnb"], ["booking", "Booking.com"], ["mmt", "MakeMyTrip"]] %}
+      {%- if v.otaLinks and (v.otaLinks.airbnb or v.otaLinks.booking or v.otaLinks.mmt) %}
+      <p class="small muted ota-links">Also listed on {% for o in ota %}{% if v.otaLinks[o[0]] %}<a href="{{ v.otaLinks[o[0]] }}" target="_blank" rel="noopener" data-track="outbound_listing_click" data-platform="{{ o[0] }}">{{ o[1] }}</a> {% endif %}{% endfor %}</p>
+      {%- endif %}
     </div>
   </aside>
 </div>

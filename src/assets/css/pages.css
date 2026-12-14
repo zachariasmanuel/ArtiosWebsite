@@ -233,7 +233,7 @@
 .owner-band__media { position: relative; min-height: 320px; }
 .owner-band__media img, .owner-band__media picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .owner-band__body { padding: clamp(2rem, 1rem + 4vw, 5rem); display: flex; flex-direction: column; justify-content: center; }
-.owner-band .eyebrow { color: var(--c-champagne); }
+.owner-band .eyebrow { color: #DCC59F; }
 .owner-band ul { list-style: none; padding: 0; margin: 1.5rem 0 2.25rem; display: grid; gap: .7rem; }
 .owner-band li { display: flex; gap: .7rem; color: rgba(248,246,240,.86); }
 .owner-band li svg { width: 20px; height: 20px; color: var(--c-champagne); flex: none; margin-top: .2rem; }

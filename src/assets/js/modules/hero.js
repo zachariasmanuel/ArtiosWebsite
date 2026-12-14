@@ -24,7 +24,7 @@ export function initHero() {
   const fwd = hero.querySelector(".hero__video--fwd"), rev = hero.querySelector(".hero__video--rev");
   const conn = navigator.connection;
   const canVideo = fwd && !reduce && !(conn && conn.saveData) &&
-    (matchMedia("(min-width: 769px)").matches || (conn && conn.effectiveType === "4g"));
+    matchMedia("(min-width: 769px)").matches && !(conn && /(^|-)(2g|3g)$/.test(conn.effectiveType || ""));
   if (canVideo) {
     let active = fwd;
     const swap = done => {
