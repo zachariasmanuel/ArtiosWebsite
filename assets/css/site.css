@@ -278,7 +278,8 @@ em { font-style: italic; }
   .menu-toggle { display: block; }
   .site-header__cta { display: none; }
   .primary-nav {
-    position: fixed; inset: var(--header-h) 0 0; margin: 0; background: var(--c-ivory); color: var(--c-charcoal);
+    /* Explicit height: the header's backdrop-filter makes it the containing block, so bottom: 0 would collapse the panel */
+    position: fixed; top: var(--header-h); left: 0; right: 0; bottom: auto; height: calc(100vh - var(--header-h)); height: calc(100dvh - var(--header-h)); margin: 0; background: var(--c-ivory); color: var(--c-charcoal);
     padding: var(--sp-6) var(--gutter) var(--sp-8); overflow-y: auto;
     opacity: 0; visibility: hidden; transform: translateY(-8px);
     transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease), visibility var(--dur-2);
@@ -292,7 +293,8 @@ em { font-style: italic; }
   .dropdown::before { display: none; }
   .dropdown a { padding: .5rem 0; font-size: var(--fs-base); }
   .primary-nav__mobile-cta { display: grid !important; gap: .75rem; margin-top: var(--sp-6); }
-  .menu-open { overflow: hidden; }
+  /* Only lock the page: on the header itself this would clip the open menu */
+  html.menu-open { overflow: hidden; }
 }
 .primary-nav__mobile-cta { display: none; }
 
@@ -334,7 +336,11 @@ em { font-style: italic; }
 }
 .villa-card__nav--prev { left: .75rem; } .villa-card__nav--next { right: .75rem; }
 .villa-card:hover .villa-card__nav, .villa-card__nav:focus-visible { opacity: 1; }
-@media (hover: none) { .villa-card__nav { display: none; } }
+@media (hover: none) {
+  .villa-card__nav { display: none; }
+  /* Lift photos above the whole-card link so they can be swiped; cards.js keeps a tap opening the villa */
+  .villa-card__media { z-index: 2; }
+}
 .villa-card__dots { position: absolute; bottom: .75rem; left: 0; right: 0; display: flex; justify-content: center; gap: 5px; z-index: 2; pointer-events: none; }
 .villa-card__dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.55); transition: background var(--dur-1), transform var(--dur-1); }
 .villa-card__dots span.is-active { background: #fff; transform: scale(1.2); }
@@ -727,8 +733,8 @@ em { font-style: italic; }
 
 .quote-slider { position: relative; max-width: 960px; margin-inline: auto; text-align: center; }
 .quote-slider__viewport { overflow: hidden; }
-.quote-slider__track { display: flex; transition: transform var(--dur-3) var(--ease-out-expo); }
-.quote { flex: 0 0 100%; padding: 0 clamp(0rem, 4vw, 4rem); }
+.quote-slider__track { touch-action: pan-y; display: flex; transition: transform var(--dur-3) var(--ease-out-expo); }
+.quote { flex: 0 0 100%; min-width: 0; margin: 0; padding: 0 clamp(0rem, 4vw, 4rem); }
 .quote blockquote { margin: 0; font-family: var(--font-serif); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem); line-height: 1.35; font-weight: 400; }
 .quote blockquote::before { content: "“"; display: block; font-size: 4rem; line-height: .6; color: var(--c-champagne); margin-bottom: 1rem; }
 .quote figcaption { margin-top: 1.75rem; font-size: var(--fs-sm); color: var(--fg-muted); }
@@ -873,3 +879,16 @@ em { font-style: italic; }
 .notice { padding: 1rem 1.25rem; border-radius: var(--r-md); background: #FFF6DF; border: 1px solid #EAD9A6; font-size: var(--fs-sm); }
 .section--forest .lead { color: rgba(248,246,240,.82); }
 @media (min-width: 768px) { .dest-card--wide { aspect-ratio: 21 / 9; } }
+
+/* Phones: let grid columns shrink to the screen so text is never cut at the right edge */
+.villa-layout > *, .form-split > *, .lead-form > *, .field-row > *, .field > *, .search__field { min-width: 0; }
+.map-embed .btn { max-width: calc(100% - 2rem); white-space: normal; text-align: center; }
+@media (max-width: 640px) {
+  .villa-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lead-form, .field, .field-row { grid-template-columns: minmax(0, 1fr); }
+  .villa-facts li { min-width: 0; gap: .6rem; }
+  .villa-facts li > span { min-width: 0; overflow-wrap: anywhere; }
+  .villa-facts strong { font-size: 1.2rem; }
+  .form-split input, .form-split select, .form-split textarea, .search__field input, .search__field select { min-width: 0; max-width: 100%; }
+}
+@media (max-width: 1080px) { html.menu-open .sticky-bar { display: none; } }
